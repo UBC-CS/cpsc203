@@ -155,7 +155,7 @@ So *"Harriet Smith was late"* becomes:
 
 ## NER with spaCy {.activity}
 
-Launch [Class Activity: Social Network]() in PrairieLearn.
+Launch [Class Activity: Extracting Social Networks](https://us.prairielearn.com/pl/course_instance/228149/assessment/2722860/) in PrairieLearn.
 
 The marimo notebook `ner_nb.py` contains code to:
 
@@ -238,8 +238,12 @@ print(pairs)
 
 ## Building a "Social" Network for a Text {.activity}
 
-Launch [Class Activity: Social Network]() in PrairieLearn.
+Launch [Class Activity: Extracting Social Networks](https://us.prairielearn.com/pl/course_instance/228149/assessment/2722860/) in PrairieLearn.
 
-The marimo notebook `socnet_nb.py` contains code to:
+In the marimo notebook `socnet_nb.py` you will write code to:
 
-- 
+- Break the text into paragraphs.
+- Extract a list of named characters in each paragraph.
+- Construct the pairs of named characters in each paragraph.
+- Count the number of times each pair occurs over all paragraphs.
+- Construct a graph with one node for each character and an edge connecting characters who co-occur in paragraphs.
