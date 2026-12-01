@@ -163,3 +163,83 @@ The marimo notebook `ner_nb.py` contains code to:
 - Visualize some features of the results.
 
 After reading through and running the code, see if you can answer the "NER Comprehension Questions" quiz in PL.
+
+
+## Inferring a Social Network?
+
+Given a list of tokens corresponding to characters in the text:
+
+- How might we infer the social connections between them?
+- How might we represent those social connections?
+
+::: notes
+- Textual proximity is an obvious answer, but also conversations, spatial proximity, family ties, collocation in quotes, etc.
+- Graphs.  Vertices are characters.  Edges?
+:::
+
+## Example Text
+
+```"I'm glad," said Anne quickly. "I couldn't really feel proud of keeping head of little boys and girls of just nine or ten. I got up yesterday spelling 'ebullition.' Josie Pye was head and, mind you, she peeped in her book. Mr. Phillips didn't see her—he was looking at Prissy Andrews—but I did. I just swept her a look of freezing scorn and she got as red as a beet and spelled it wrong after all."
+```
+
+- What names appear?
+- What pairs should be tallied?
+
+::: notes
+- We'll use `AS` (Anne Shirley, her birth name), `JP`, `TP` (Teddy Phillips), `PA` to save space when we're sketching our solution here.
+  - Connecting the full names for Anne and Mr. Phillips to the NERs mentioned in this paragraph would be a non-trivial algorithmic exercise in itself.
+- The true social connections between these characters cannot be extracted syntactically (eg: without knowing the meaning of the words), and even semantic extraction would be challenging based only on this paragraph.
+:::
+
+## Graph Edges
+
+A simple (albeit unrealistic) rule: Characters whose names occur in the same paragraph are related.
+
+How should we extract this information?
+
+- For each pair of characters, look through all paragraphs?
+- For each character, make a list of paragraphs.  Then for each pair of characters, look for common paragraphs?
+- For each paragraph, make a list of characters.  Then count all pairs?
+
+::: notes
+- How is this rule unrealistic?  Overcount because characters may appear without connection (eg: TP and AS in above paragraph).  Undercount because characters in a conversation would not be included (separate paragraphs for each quote).
+  - But we will use this rule because it is easy to implement as a demo...
+- What is the complexity of each choice?
+  - Let $n$ be the number of characters and $p$ the number of paragraphs.
+  - $O(n^2 p)$.
+  - $O(np + n^2 p^2)$?  But the list of paragraphs for most characters will be very short, and we can find intersection using sets in $O(p)$.  So technically $O(np + n^2 p)$ but in practical terms $O(np + n^2)$
+  - $O(p n^2)$, but again the number of characters in a given paragraph will typically be $O(1)$ so closer to $O(p)$.
+:::
+  
+## Aside: Enumerating All Pairs
+
+Given a list `[1, 2, 3, 4]`, how do we create a list of all(?) pairs of elements in that list?
+
+``` {pyodide}
+items = [1, 2, 3, 4]
+pairs = [(x, y) for x in items for y in items]
+print(pairs)
+```
+
+Alternatively, use functions from Python's [`itertools` module](https://docs.python.org/3/library/itertools.html):
+
+``` {pyodide}
+from itertools import combinations
+items = [1, 2, 3, 4]
+pairs = list(combinations(items, 2))
+print(pairs)
+```
+
+::: notes
+- We don't actually want all pairs.  We want all pairs without self-pairs and where order doesn't matter.
+  - The last is a little tricky to implement, so instead we choose a fixed ordering (in this case, first element must be smaller than second) to avoid repeats.
+- See also `combinations_with_replacement`, `permutations`, `product`, and many other interesting ways of combining iterators.
+:::
+
+## Building a "Social" Network for a Text {.activity}
+
+Launch [Class Activity: Social Network]() in PrairieLearn.
+
+The marimo notebook `socnet_nb.py` contains code to:
+
+- 
