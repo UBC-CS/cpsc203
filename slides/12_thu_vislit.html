@@ -857,6 +857,15 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiZXhjZXJwdCA9IHRleHRbMTgw
 <li>Pre-processing steps: Convert to lower case, eliminate punctuation, remove stop words, and lemmatization.</li>
 <li>Bar chart visualization of most frequent tokens after each step.</li>
 </ul>
+<!--
+Notes about the demo:
+
+- In order to work, spaCy needs to load a model.  
+  - That process seems to work just fine in the PL workspace, although I don't know why.
+  - On my local install, it does not work.  The standard online fixes all assume that spaCy is installed with pip, but we are using uv.  The standard uv fixes assume a local uv project, but no project was created by Stephen's uv installation instructions.  The solution which seems to be working for now is to run the notebook in sandbox mode:
+    - Launch with `uvx marimo edit --sandbox notebook.py`
+    - Use the add-package panel on the right side of the editor, and paste the "full wheel URL": `en-core-web-sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl` (after modifying the major.minor version numbers to match the current spaCy version visible in the add package panel).  That apparently adds a "script header" to the beginning of the marimo file, so it should be persistent between loads.
+-->
 
 
 <script type="pyodide-data">
