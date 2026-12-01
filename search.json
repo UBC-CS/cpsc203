@@ -3688,7 +3688,7 @@
     "href": "slides/13_tue_socnet.html#ner-with-spacy",
     "title": "Programming, problem solving, and algorithms",
     "section": "NER with spaCy",
-    "text": "NER with spaCy\nLaunch Class Activity: Social Network in PrairieLearn.\nThe marimo notebook ner_nb.py contains code to:\n\nPerform POS and NER on some example texts.\nVisualize some features of the results.\n\nAfter reading through and running the code, see if you can answer the “NER Comprehension Questions” quiz in PL."
+    "text": "NER with spaCy\nLaunch Class Activity: Extracting Social Networks in PrairieLearn.\nThe marimo notebook ner_nb.py contains code to:\n\nPerform POS and NER on some example texts.\nVisualize some features of the results.\n\nAfter reading through and running the code, see if you can answer the “NER Comprehension Questions” quiz in PL."
   },
   {
     "objectID": "slides/13_tue_socnet.html#inferring-a-social-network",
@@ -3723,7 +3723,7 @@
     "href": "slides/13_tue_socnet.html#building-a-social-network-for-a-text",
     "title": "Programming, problem solving, and algorithms",
     "section": "Building a “Social” Network for a Text",
-    "text": "Building a “Social” Network for a Text\nLaunch Class Activity: Social Network in PrairieLearn.\nThe marimo notebook socnet_nb.py contains code to:"
+    "text": "Building a “Social” Network for a Text\nLaunch Class Activity: Extracting Social Networks in PrairieLearn.\nIn the marimo notebook socnet_nb.py you will write code to:\n\nBreak the text into paragraphs.\nExtract a list of named characters in each paragraph.\nConstruct the pairs of named characters in each paragraph.\nCount the number of times each pair occurs over all paragraphs.\nConstruct a graph with one node for each character and an edge connecting characters who co-occur in paragraphs."
   },
   {
     "objectID": "slides/02_thu_representation.html#announcements",
