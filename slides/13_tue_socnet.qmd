@@ -1,0 +1,165 @@
+---
+date: 2026-12-01
+---
+
+## Announcements
+
+- Project 3 (Campus Walks) due **Monday December 7**.  Six days left!
+- This week: No labs, no POTW.
+  - Most lab sections still staffed as office hours.  See Piazza.
+- Examlet 5 window is Thursday December 3 to Monday December 7 (after last lecture).
+
+- Feeling overwhelmed?  You are not alone!
+  - Visit [student health services'](https://students.ubc.ca/health/) [mental health resources](https://students.ubc.ca/health/mental-health-care-ubc/).
+
+# Text as Data: Graphs
+
+## Where are we?
+
+- Last class:
+  - Use *natural language processing* (NLP) tool [spaCy](https://spacy.io/usage/spacy-101).
+  - Break text string into *tokens*.
+  - Pre-process tokens to remove elements / features which are less relevant to understanding the text.
+
+- Today:
+  - Add *part of speech* (POS) labels to tokens
+  - Add *named entity recognition* (NER) labels to tokens.
+  - Use NER and textual proximity to hypothesize the character's social network.
+
+::: notes
+- If necessary, go back and finish the pre-processing demo from last class.
+- We distinguished rule-based and statistical model-based (learned) processing steps in the previous class.
+  - The POS, dependency and NER processors we discuss today are all learned.
+  - We will construct a social network based on a simple rule (and it will produce terrible results).
+:::
+
+## Parts of Speech
+
+- We can divide the [parts of speech](https://en.wikipedia.org/wiki/Part_of_speech) into two classes:
+  - *Open class*: new words are frequently added: nouns, verbs, adjectives, adverbs.
+  - *Closed class*: drawn from a fixed and finite set: prepositions, determiners, articles, conjunctions, pronouns, interjections.
+
+- [Nouns](https://en.wikipedia.org/wiki/Noun) further subdivide into
+  - *Proper*: Ian, Vancouver, The University of British Columbia, Earth Sciences Building, Pacific Ocean, ...
+  - *Common*: professor, city, university, skyscraper, ocean, ...
+
+::: notes
+- We're restricting ourselves to English parts of speech at this point, although other languages have similar structures.
+- There are many more ways of categorizing the parts of speech and even the subset of nouns
+  - Our goal is to build the social network, so we are focusing on those divisions which will get us through POS and NER as quickly as possible.
+:::
+
+## spaCy POS: Two Levels
+
+With spaCy [POS tagging](https://spacy.io/usage/linguistic-features#pos-tagging) we get two levels of detail for every token:
+
+| Attribute | Grain | Example values |
+|-----------|-------|----------------|
+| `token.pos_` | Coarse ([universal dependencies](https://universaldependencies.org/u/pos/)) | `NOUN`, `VERB`, `PROPN`, `ADJ`, `ADP` |
+| `token.tag_` | Fine ([Penn Treebank](https://www.ling.upenn.edu/courses/Fall_2003/ling001/penn_treebank_pos.html)) | `NN`, `VBD`, `NNP`, `JJ`, `IN` |
+
+\
+
+POS coarse grained labeling for the sentence "Emma lost no time." is:
+
+```python
+[('Emma', 'PROPN'), ('lost', 'VERB'),
+ ('no',   'DET'),   ('time', 'NOUN'), ('.', 'PUNCT')]
+```
+
+- `PROPN`: proper nouns might be named entities (or parts thereof).
+
+::: notes
+- Why are there underscores in the attributes `pos_` and `tag_`?  Because spaCy hashes everything, so the attributes called `pos` and `tag` will show hash values (integers) which are not very human readable.
+- A *treebank* is a text corpus in which the text elements have been annotated with syntactic and/or semantic structure.  Used as training data for ML labeling models.
+  - The *Penn Treebank* is a particular treebank which annotates phrase structure using 36 different tags to give more detailed information than basic POS annotation.
+:::
+
+## POS Tagging is Hard
+
+The word "curling" can be three different things depending on context:
+
+- "Plug in the curling iron": adjective (`ADJ`)
+- "My grandfather went to curling": noun (`NOUN`)
+- "The ivy is curling around the tree": verb (`VERB`)
+
+What about "I want to learn curling"?
+
+::: notes
+- POS is easy: It must be a noun.  Not clear which version of the noun though.
+- We do not need to understand the semantics (the meaning of the words) to extract the coarse level POS.
+:::
+
+## POS to Syntactic Dependency
+
+Given POS, we can then use spaCy's [Dependency Parsing](https://spacy.io/usage/linguistic-features#dependency-parse) to construct a *parse tree* for sentences.
+
+- Identifies the (syntactic) relationship between the words.
+
+![](/images/displacy-long-bigger.svg){fig-align="center"}
+
+::: notes
+- We won't pursue this processing step further, but notice that it produces a directed graph.
+:::
+
+## From POS to Named Entities
+
+- POS tagging labels every token individually.
+- Named entities are often multi-word spans: "Mr. Knightley", "Hartfield", "Emma Woodhouse"
+
+::::: columns
+::: {.column width="60%"}
+[NER](https://spacy.io/usage/linguistic-features#named-entities) in spaCy goes beyond POS in two ways:
+
+- Tokens are grouped into *spans* which refer to a single entity.
+- Entities are assigned a *category*.
+:::
+::: {.column width="40%"}
+![](/images/spaCy-ner-example.png){fig-align="center"}
+:::
+:::::
+
+::: notes
+- We saw that POS identifies proper nouns, but it does so for each token individually.
+:::
+
+## Practice NER 
+
+1. Underline all of the proper nouns (named entities) in this text:
+
+```
+Harriet Smith’s intimacy at Hartfield was soon a settled thing. Quick and decided in her ways, Emma lost no time in inviting, encouraging, and telling her to come very often; and as their acquaintance increased, so did their satisfaction in each other. As a walking companion, Emma had very early foreseen how useful she might find her. In that respect Mrs. Weston’s loss had been important. Her father never went beyond the shrubbery, where two divisions of the ground sufficed him for his long walk, or his short, as the year varied; and since Mrs. Weston’s marriage her exercise had been too much confined. She had ventured once alone to Randalls, but it was not pleasant; and a Harriet Smith, therefore, one whom she could summon at any time to a walk, would be a valuable addition to her privileges. But in every respect, as she saw more of her, she approved her, and was confirmed in all her kind designs.
+```
+
+Typical categories of entities are PERSON, LOCATION, ORGANIZATION. Think about how you might discover each of the entities using a program.
+
+## Aside: Labelling Multi-Token Entities: IOB Encoding
+
+In spaCy, NER marks which tokens belong to an entity using *IOB tags*:
+
+| Tag | Meaning | Example |
+|-----|---------|---------|
+| `B` | **B**eginning of an entity | `('Harriet', 'B', 'PERSON')` |
+| `I` | **I**nside (continuing) an entity | `('Smith', 'I', 'PERSON')` |
+| `O` | **O**utside — not part of any entity | `('was', 'O', '')` |
+
+\
+
+So *"Harriet Smith was late"* becomes:
+
+```python
+[('Harriet', 'B', 'PERSON'), ('Smith', 'I', 'PERSON'),
+ ('was',     'O', ''),       ('late',  'O', '')]
+```
+
+
+## NER with spaCy {.activity}
+
+Launch [Class Activity: Social Network]() in PrairieLearn.
+
+The marimo notebook `ner_nb.py` contains code to:
+
+- Perform POS and NER on some example texts.
+- Visualize some features of the results.
+
+After reading through and running the code, see if you can answer the "NER Comprehension Questions" quiz in PL.
