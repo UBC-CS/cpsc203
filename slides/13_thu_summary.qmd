@@ -2,14 +2,6 @@
 date: 2026-12-03
 ---
 
-## Announcements
-
-- Project 3 (Campus Walks) due **Monday December 7**.  Six days left!
-- This week: No labs, no POTW.
-  - Most lab sections still staffed as office hours.  See Piazza.
-- Examlet 5 window is Thursday December 3 to Monday December 7 (after last lecture).
-
-
 ## Text as Data: Graphs
 
 Creating a social network for characters in a text.
@@ -17,6 +9,68 @@ Creating a social network for characters in a text.
 - Finish up slides and class activity from last lecture.
 
 # Course Summary
+
+## Course Topics 1 {.medium}
+
+- Complexity: Asymptotics and big-O.
+- Data representation: Binary can represent any number and hence any other data.
+- Lists.
+  - Mutation, references, aliasing, `deepcopy()`, and Python Tutor.
+  - List comprehensions.
+- Compound data types: `NamedTuple`, `list`, `tuple`, `DataClass`, `dict`.
+- Dataframes and `pandas` for tabular data.
+- Dictionaries as key-value pairs.
+  - `Counter` and `defaultdict`.
+  - Numerous algorithm templates / patterns.
+  - Efficiency.
+
+::: notes
+- A list of what I think are important topics that we covered during the term.
+- Provided for your reference, but there is no need to memorize or even dwell on it.
+- Instead, let's look at the big picture... (skip over the other "course topics" slides)
+:::
+
+## Course Topics 2 {.medium}
+
+- Graphs: Representing relationships.
+  - Voronoi diagrams, algorithmic art, queues, `deque`, breadth first search (BFS).
+  - Nodes and edges, list and adjacency matrix representations.
+  - Markov chains, Markov transition matrix, data-based music generation.
+  - State space graphs, games (tic-tac-toe and sudoku), constructing graphs on the fly, depth first search (DFS).
+  - Maps and geospatial data, OpenStreetMap, `osmnx`, `networkX`, `folium`.
+  - Single source shortest path, Dijkstra's algorithm, priority queues.
+  - Complexity of BFS / DFS vs Dijkstra's algorithm.
+  - Traveling salesperson problem (TSP), problems whose complexity quickly becomes impractical to solve, brute-force generate and test.
+
+
+## Course Topics 3 {.medium}
+
+- Text as data
+  - The natural language processing (NLP) pipeline: tokenization, pre-processing, POS and NER tagging, spaCy.
+  - Text to graphs: syntactic dependency and social network.
+
+::: {.columns}
+
+::: {.column}
+- Along the way, various asides:
+  - Elegance in algorithms.
+  - Pros and cons of marimo vs jupyter.
+  - A lot of incidental `matplotlib` for plotting.
+  - PIL (Pillow) module for images.
+:::
+
+::: {.column}
+- More asides:
+  - Python magic (*dunder*) methods.
+  - Class hierarchies.
+  - `iterable` and `hashable` interfaces.
+  - Algorithm invariants.
+  - Algorithmic complexity: P and NP.
+:::
+
+:::
+
+# Programming, Problem Solving, and Algorithms: The Big Picture
 
 ## Don't Miss the Forest for the Trees
 
@@ -28,12 +82,13 @@ Creating a social network for characters in a text.
 * Programs can process data.
 
 ::: notes
-- A very old idiom meaning don't be so focused on the small details that you miss the bigger picture.
 - In this course we talked a *lot* about data structures; algorithms; and the Python language, libraries, and tools.
 - But whenever you encounter a new problem / task, you should start with the information (input and output) that you care about.
   - Start with examples and test cases.
   - Then you think about how to represent the information.
-  - Finally you think about the code to get the job done.
+  - Then think about whether you have seen a similar problem before.
+  - Then look to see if there is a library for that.
+  - Finally you can think about the code to get the job done.
 :::
 
 ## The Training Wheels
@@ -59,6 +114,7 @@ In CPSC 103 / 110:
 :::
 
 ::: notes
+- Weren't you ever so proud of yourself when you figured out all those data types...
 - In that early course we also spent a *lot* of time before we got to the trickier data types (compound and arbitrary-sized).  Now we are only really interested in the latter.
 :::
 
@@ -69,7 +125,7 @@ In CPSC 203:
 - Different ways of storing the same category of information.
   - Compound data could be stored as NamedTuples / DataClasses, lists / tuples, or dictionaries.
   - Arbitrary data could be stored as lists, key-value pairs, graphs, arrays, ...
-  - Also library specific data types: dataframes, PIL, osmnx, networkx, nlp & doc.
+  - Also library specific data types: dataframes, PIL, `osmnx`, `networkx`, `nlp` & `doc`.
 - Different code templates (patterns) for the same data type...
 
 ::: {.aside}
@@ -79,10 +135,11 @@ image copyright <a href="https://commons.wikimedia.org/wiki/File:The.Matrix.glma
 ::: notes
 - Show HtDP page, and highlight the updates.
   - Admit that I haven't updated the dictionary stuff, and I still need to add graphs.
-- Choice of representation will depend on:
-  - Convenience / familiarity / form of the raw information / random chance (shudder).
-  - What other people have already done.
+- Choice of representation will (ideally) depend on:
+  - Correctness (don't lose or corrupt important information).
   - Efficiency (memory and/or time).
+  - What other people have already done.
+  - Convenience / familiarity / form of the raw information / random chance (shudder).
 :::
 
 ## Example Key-Value Patterns
@@ -97,10 +154,15 @@ Dictionaries give you **fast lookup by key** — whether you have 100 items or 1
 | Complement | Find pairs | Store & check complements |
 | Grouping | Organize by category | `defaultdict(list)` |
 | Translation | Convert values | Direct key → value mapping |
+| ⋮ | ⋮ | ⋮ |
+
+::: notes
+- This list is definitely not comprehensive.
+:::
 
 ## Example Graph Patterns
 
-Graphs represent entities (nodes) and the relationships between them (edges).
+Graphs represent entities (nodes) and relationships between them (edges).
 
 | Pattern | Use Case | Technique |
 |---------|----------|-----------|
@@ -108,8 +170,14 @@ Graphs represent entities (nodes) and the relationships between them (edges).
 | Markov chains | algorithmic music | probabilistic next node |
 | Any solution | solving games | depth first search / stack |
 | Shortest paths | map routing | Dijkstra / priority queue |
-| Shortest tour | TSP | generate and test |
+| Shortest tour | traveling salesperson | generate and test |
+| Visualizing relationships | social networks | extract and plot |
+| ⋮ | ⋮ | ⋮ |
 
+::: notes
+- Again, this list is not comprehensive by any means.
+- We may have done the visualizing relationships pattern last, but it is probably the most common and useful graph pattern.
+:::
 
 ## What's a Person to Do?
 
@@ -133,56 +201,20 @@ First: **Get it Right!**
 - Once the alternative is created, you have the original available for even more extensive testing...
 :::
 
-# Topics
 
-- Complexity: Asymptotics and big-O.
-- Data representation:
-  - Binary can represent any number.
-  - Numbers can represent other data; for example, colour.
-- Lists
-  - Mutation, references, aliasing, deepcopy(), and Python Tutor.
-  - List comprehensions.
-- Compound data types: NamedTuples, list, tuple, DataClass, dict.
-- Dataframes and pandas for tabular data.
-- Dictionaries as key-value pairs.
-  - defaultdict and Counter.
-  - Numerous algorithmic templates.
-  - Efficiency.
-- Graphs
-  - Voronoi diagrams, algorithmic art, (FIFO) queues, deque, complexity, BFS.
-  - Nodes and edges, explicit list and adjacency matrix representations.
-  - Markov chains, Markov transition matrix, data-based music generation.
-  - State space graphs, games (tic-tac-toe and sudoku), constructing graphs on the fly, DFS.
-  - Maps and geospatial data, OpenStreetMap, networkX, folium.
-  - Single source shortest path, Dijkstra's algorithm, priority queues.
-  - Complexity of BFS / DFS vs Dijkstra's algorithm.
-  - TSP, impractical complexity, brute-force generate and test
-- Text as data
-  - The NLP processing pipeline: tokenization, pre-processing, POS and NER tagging, spaCy.
-  - Text to graphs: syntactic dependency and social network.
-
-
-- Asides:
-  - Elegance in algorithms.
-  - Marimo (as opposed to Jupyter).
-  - A lot of incidental matplotlib for plotting.
-  - PIL (Pillow) module for working with images.
-  - Dunder methods.
-  - Class hierarchies.
-  - iterable and hashable interfaces.
-  - invariants.
-  - P and NP.
-
+# Time to Wrap It Up
 
 ## Where to Now?
 
-If you would like to learn more:
+If you would like to learn more (as formal coursework):
 
 - [CPSC 330](https://vancouver.calendar.ubc.ca/course-descriptions/subject/cpscv): Applied Machine Learning.
 - [CPSC 368](https://vancouver.calendar.ubc.ca/course-descriptions/subject/cpscv): Databases in Data Science.
 - [CPSC 430](https://vancouver.calendar.ubc.ca/course-descriptions/subject/cpscv) or [DSCI 430](https://vancouver.calendar.ubc.ca/course-descriptions/subject/dsciv): Ethics.
 - Various undergraduate [DSCI](https://vancouver.calendar.ubc.ca/course-descriptions/subject/dsciv) courses.
 - [AI 100](https://vancouver.calendar.ubc.ca/course-descriptions/subject/aiv): Introduction to Artificial Intelligence.
+
+If you would like to learn more (informally): An arbitrary-sized amount of information on algorithms, problem solving and prrogramming is available online!
 
 ## Final Reminders
 
@@ -191,7 +223,7 @@ If you would like to learn more:
 ::: {.column width="70%"}
 - Examlet 5 window closes **Monday December 7**.
 - Project 3 (Campus Walks) due on **Monday December 7**.  Four days left!
-- Final exam window is **Monday December 7** to **Saturday December 19**.
+- Final exam window is **Monday December 14** to **Saturday December 19**.
 
 ::: {style="margin-top: 20px;"}
 - Complete your [SEI Surveys](https://seoi.ubc.ca/surveys).
