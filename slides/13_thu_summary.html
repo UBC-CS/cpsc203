@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-html/tabby.min.js"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/quarto-contrib/live-runtime/live-runtime.js" type="module"></script>
+<link href="../site_libs/quarto-contrib/live-runtime/live-runtime.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/iconify-3.0.0/iconify-icon.min.js"></script><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.11.9">
+
+  <meta name="dcterms.date" content="2026-12-03">
+  <title>CPSC 203: Programming, problem solving, and algorithms – Programming, problem solving, and algorithms</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/reveal.css">
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-f96cc63a67f585f0571b376698274c47.css">
+  <link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/reveal-chalkboard/font-awesome/css/all.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/reveal-chalkboard/style.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/reveal-drop/drop-runtime.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+  <script type="module" src="../site_libs/quarto-ojs/quarto-ojs-runtime.js"></script>
+  <link href="../site_libs/quarto-ojs/quarto-ojs.css" rel="stylesheet">
+<meta property="og:title" content="Programming, problem solving, and algorithms – CPSC 203: Programming, problem solving, and algorithms">
+<meta property="og:description" content="CPSC 203, 2026 W1">
+<meta property="og:site_name" content="CPSC 203: Programming, problem solving, and algorithms">
+<meta name="twitter:title" content="Programming, problem solving, and algorithms – CPSC 203: Programming, problem solving, and algorithms">
+<meta name="twitter:description" content="CPSC 203, 2026 W1">
+<meta name="twitter:card" content="summary">
+</head>
+<body class="quarto-light">
+  <div class="reveal">
+    <div class="slides">
+
+<section id="title-slide" class="quarto-title-block center">
+  <h1 class="title">Programming, problem solving, and algorithms</h1>
+  <p class="subtitle">CPSC 203, 2026 W1</p>
+
+<div class="quarto-title-authors">
+</div>
+
+  <p class="date">December 3, 2026</p>
+</section>
+<section id="text-as-data-graphs" class="slide level2">
+<h2>Text as Data: Graphs</h2>
+<p>Creating a social network for characters in a text.</p>
+<ul>
+<li>Finish up slides and class activity from last lecture.</li>
+</ul>
+</section>
+<section>
+<section id="course-summary" class="title-slide slide level1 center">
+<h1>Course Summary</h1>
+
+</section>
+<section id="course-topics-1" class="slide level2 medium">
+<h2>Course Topics 1</h2>
+<ul>
+<li>Complexity: Asymptotics and big-O.</li>
+<li>Data representation: Binary can represent any number and hence any other data.</li>
+<li>Lists.
+<ul>
+<li>Mutation, references, aliasing, <code>deepcopy()</code>, and Python Tutor.</li>
+<li>List comprehensions.</li>
+</ul></li>
+<li>Compound data types: <code>NamedTuple</code>, <code>list</code>, <code>tuple</code>, <code>DataClass</code>, <code>dict</code>.</li>
+<li>Dataframes and <code>pandas</code> for tabular data.</li>
+<li>Dictionaries as key-value pairs.
+<ul>
+<li><code>Counter</code> and <code>defaultdict</code>.</li>
+<li>Numerous algorithm templates / patterns.</li>
+<li>Efficiency.</li>
+</ul></li>
+</ul>
+<aside class="notes">
+<ul>
+<li>A list of what I think are important topics that we covered during the term.</li>
+<li>Provided for your reference, but there is no need to memorize or even dwell on it.</li>
+<li>Instead, let’s look at the big picture… (skip over the other “course topics” slides)</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="course-topics-2" class="slide level2 medium">
+<h2>Course Topics 2</h2>
+<ul>
+<li>Graphs: Representing relationships.
+<ul>
+<li>Voronoi diagrams, algorithmic art, queues, <code>deque</code>, breadth first search (BFS).</li>
+<li>Nodes and edges, list and adjacency matrix representations.</li>
+<li>Markov chains, Markov transition matrix, data-based music generation.</li>
+<li>State space graphs, games (tic-tac-toe and sudoku), constructing graphs on the fly, depth first search (DFS).</li>
+<li>Maps and geospatial data, OpenStreetMap, <code>osmnx</code>, <code>networkX</code>, <code>folium</code>.</li>
+<li>Single source shortest path, Dijkstra’s algorithm, priority queues.</li>
+<li>Complexity of BFS / DFS vs Dijkstra’s algorithm.</li>
+<li>Traveling salesperson problem (TSP), problems whose complexity quickly becomes impractical to solve, brute-force generate and test.</li>
+</ul></li>
+</ul>
+</section>
+<section id="course-topics-3" class="slide level2 medium">
+<h2>Course Topics 3</h2>
+<ul>
+<li>Text as data
+<ul>
+<li>The natural language processing (NLP) pipeline: tokenization, pre-processing, POS and NER tagging, spaCy.</li>
+<li>Text to graphs: syntactic dependency and social network.</li>
+</ul></li>
+</ul>
+<div class="columns">
+<div class="column">
+<ul>
+<li>Along the way, various asides:
+<ul>
+<li>Elegance in algorithms.</li>
+<li>Pros and cons of marimo vs jupyter.</li>
+<li>A lot of incidental <code>matplotlib</code> for plotting.</li>
+<li>PIL (Pillow) module for images.</li>
+</ul></li>
+</ul>
+</div><div class="column">
+<ul>
+<li>More asides:
+<ul>
+<li>Python magic (<em>dunder</em>) methods.</li>
+<li>Class hierarchies.</li>
+<li><code>iterable</code> and <code>hashable</code> interfaces.</li>
+<li>Algorithm invariants.</li>
+<li>Algorithmic complexity: P and NP.</li>
+</ul></li>
+</ul>
+</div></div>
+</section></section>
+<section>
+<section id="programming-problem-solving-and-algorithms-the-big-picture" class="title-slide slide level1 center">
+<h1>Programming, Problem Solving, and Algorithms: The Big Picture</h1>
+
+</section>
+<section id="dont-miss-the-forest-for-the-trees" class="slide level2">
+<h2>Don’t Miss the Forest for the Trees</h2>
+<div class="center">
+<p><img data-src="../images/data-information-diagram.svg" style="width:75.0%"></p>
+</div>
+<ul>
+<li>You care about information.</li>
+<li>Programs can process data.</li>
+</ul>
+<aside class="notes">
+<ul>
+<li>In this course we talked a <em>lot</em> about data structures; algorithms; and the Python language, libraries, and tools.</li>
+<li>But whenever you encounter a new problem / task, you should start with the information (input and output) that you care about.
+<ul>
+<li>Start with examples and test cases.</li>
+<li>Then you think about how to represent the information.</li>
+<li>Then think about whether you have seen a similar problem before.</li>
+<li>Then look to see if there is a library for that.</li>
+<li>Finally you can think about the code to get the job done.</li>
+</ul></li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="the-training-wheels" class="slide level2">
+<h2>The Training Wheels</h2>
+<div class="columns">
+<div class="column" style="width:60%;">
+<p>In CPSC 103 / 110:</p>
+<ul>
+<li>One data type for each category of information.</li>
+<li>One code template for each data type.</li>
+<li>Focus on correctness.</li>
+<li>Complexity is irrelevant.</li>
+</ul>
+</div><div class="column" style="width:40%;">
+<center>
+<img data-src="../images/330px-Child_and_OLPC_XO.jpg" style="width:150.0%" alt="smiling child with laptop"><br>
+<span style="font-size: 20px;">photo by <a href="https://commons.wikimedia.org/wiki/File:Child_and_OLPC_XO.jpg">Chad Miller</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a></span>
+</center>
+</div></div>
+<aside class="notes">
+<ul>
+<li>Weren’t you ever so proud of yourself when you figured out all those data types…</li>
+<li>In that early course we also spent a <em>lot</em> of time before we got to the trickier data types (compound and arbitrary-sized). Now we are only really interested in the latter.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="taking-off-the-training-wheels" class="slide level2" data-background-image="../images/330px-the-matrix-2.png" data-background-opacity="0.25">
+<h2>Taking Off the Training Wheels</h2>
+<p>In CPSC 203:</p>
+<ul>
+<li>Different ways of storing the same category of information.
+<ul>
+<li>Compound data could be stored as NamedTuples / DataClasses, lists / tuples, or dictionaries.</li>
+<li>Arbitrary data could be stored as lists, key-value pairs, graphs, arrays, …</li>
+<li>Also library specific data types: dataframes, PIL, <code>osmnx</code>, <code>networkx</code>, <code>nlp</code> &amp; <code>doc</code>.</li>
+</ul></li>
+<li>Different code templates (patterns) for the same data type…</li>
+</ul>
+
+<aside class="notes">
+<ul>
+<li>Show HtDP page, and highlight the updates.
+<ul>
+<li>Admit that I haven’t updated the dictionary stuff, and I still need to add graphs.</li>
+</ul></li>
+<li>Choice of representation will (ideally) depend on:
+<ul>
+<li>Correctness (don’t lose or corrupt important information).</li>
+<li>Efficiency (memory and/or time).</li>
+<li>What other people have already done.</li>
+<li>Convenience / familiarity / form of the raw information / random chance (shudder).</li>
+</ul></li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+<aside><div>
+<p>image copyright <a href="https://commons.wikimedia.org/wiki/File:The.Matrix.glmatrix.2.png">Jamie Zawinski</a></p>
+</div></aside></section>
+<section id="example-key-value-patterns" class="slide level2">
+<h2>Example Key-Value Patterns</h2>
+<p>Dictionaries give you <strong>fast lookup by key</strong> — whether you have 100 items or 100,000.</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Pattern</th>
+<th>Use Case</th>
+<th>Technique</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Record</td>
+<td>Store named fields</td>
+<td><code>{"name": ..., "age": ...}</code></td>
+</tr>
+<tr class="even">
+<td>Membership</td>
+<td>Track what we’ve seen</td>
+<td><code>seen[x] = True</code></td>
+</tr>
+<tr class="odd">
+<td>Counting</td>
+<td>Count occurrences</td>
+<td><code>Counter(items)</code></td>
+</tr>
+<tr class="even">
+<td>Complement</td>
+<td>Find pairs</td>
+<td>Store &amp; check complements</td>
+</tr>
+<tr class="odd">
+<td>Grouping</td>
+<td>Organize by category</td>
+<td><code>defaultdict(list)</code></td>
+</tr>
+<tr class="even">
+<td>Translation</td>
+<td>Convert values</td>
+<td>Direct key → value mapping</td>
+</tr>
+<tr class="odd">
+<td>⋮</td>
+<td>⋮</td>
+<td>⋮</td>
+</tr>
+</tbody>
+</table>
+<aside class="notes">
+<ul>
+<li>This list is definitely not comprehensive.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="example-graph-patterns" class="slide level2">
+<h2>Example Graph Patterns</h2>
+<p>Graphs represent entities (nodes) and relationships between them (edges).</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Pattern</th>
+<th>Use Case</th>
+<th>Technique</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Nearest solution</td>
+<td>Voronoi regions</td>
+<td>breadth first search / queue</td>
+</tr>
+<tr class="even">
+<td>Markov chains</td>
+<td>algorithmic music</td>
+<td>probabilistic next node</td>
+</tr>
+<tr class="odd">
+<td>Any solution</td>
+<td>solving games</td>
+<td>depth first search / stack</td>
+</tr>
+<tr class="even">
+<td>Shortest paths</td>
+<td>map routing</td>
+<td>Dijkstra / priority queue</td>
+</tr>
+<tr class="odd">
+<td>Shortest tour</td>
+<td>traveling salesperson</td>
+<td>generate and test</td>
+</tr>
+<tr class="even">
+<td>Visualizing relationships</td>
+<td>social networks</td>
+<td>extract and plot</td>
+</tr>
+<tr class="odd">
+<td>⋮</td>
+<td>⋮</td>
+<td>⋮</td>
+</tr>
+</tbody>
+</table>
+<aside class="notes">
+<ul>
+<li>Again, this list is not comprehensive by any means.</li>
+<li>We may have done the visualizing relationships pattern last, but it is probably the most common and useful graph pattern.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="whats-a-person-to-do" class="slide level2">
+<h2>What’s a Person to Do?</h2>
+<p>First: <strong>Get it Right!</strong></p>
+<ul>
+<li>Correctness should always be your primary goal.
+<ul>
+<li>Even defining what is correct may be difficult.</li>
+<li>Test, test, test.</li>
+</ul></li>
+<li>Once you have it correct:
+<ul>
+<li>Leave it alone if it is already fast enough.</li>
+<li>Figure out where all the time is being spent.</li>
+<li>Explore alternative algorithms / representations.</li>
+</ul></li>
+</ul>
+<aside class="notes">
+<ul>
+<li>Erroneous specification (not knowing what is correct) is a much more common cause of software failure than vanilla bugs.</li>
+<li>Test when you write the code, test again when you change the code, test again when a butterfly flaps its wings in Brazil…</li>
+<li>Premature optimization is the root of all evil.</li>
+<li>We haven’t really given you the tools to perform these optimization steps for any but the simplest cases.
+<ul>
+<li>Hopefully you now know enough to work with an expert / AI to explore options and understand what is going on (at least at a high level).</li>
+</ul></li>
+<li>Once the alternative is created, you have the original available for even more extensive testing…</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section></section>
+<section>
+<section id="time-to-wrap-it-up" class="title-slide slide level1 center">
+<h1>Time to Wrap It Up</h1>
+
+</section>
+<section id="where-to-now" class="slide level2">
+<h2>Where to Now?</h2>
+<p>If you would like to learn more (as formal coursework):</p>
+<ul>
+<li><a href="https://vancouver.calendar.ubc.ca/course-descriptions/subject/cpscv">CPSC 330</a>: Applied Machine Learning.</li>
+<li><a href="https://vancouver.calendar.ubc.ca/course-descriptions/subject/cpscv">CPSC 368</a>: Databases in Data Science.</li>
+<li><a href="https://vancouver.calendar.ubc.ca/course-descriptions/subject/cpscv">CPSC 430</a> or <a href="https://vancouver.calendar.ubc.ca/course-descriptions/subject/dsciv">DSCI 430</a>: Ethics.</li>
+<li>Various undergraduate <a href="https://vancouver.calendar.ubc.ca/course-descriptions/subject/dsciv">DSCI</a> courses.</li>
+<li><a href="https://vancouver.calendar.ubc.ca/course-descriptions/subject/aiv">AI 100</a>: Introduction to Artificial Intelligence.</li>
+</ul>
+<p>If you would like to learn more (informally): An arbitrary-sized amount of information on algorithms, problem solving and prrogramming is available online!</p>
+</section>
+<section id="final-reminders" class="slide level2">
+<h2>Final Reminders</h2>
+<div class="columns">
+<div class="column" style="width:70%;">
+<ul>
+<li>Examlet 5 window closes <strong>Monday December 7</strong>.</li>
+<li>Project 3 (Campus Walks) due on <strong>Monday December 7</strong>. Four days left!</li>
+<li>Final exam window is <strong>Monday December 14</strong> to <strong>Saturday December 19</strong>.</li>
+</ul>
+<div style="margin-top: 20px;">
+<ul>
+<li>Complete your <a href="https://seoi.ubc.ca/surveys">SEI Surveys</a>.</li>
+</ul>
+</div>
+</div><div class="column" style="width:30%;">
+<center>
+<img data-src="../images/ian-peanut.jpg" style="width:150.0%" alt="Prof Ian and Peanut"><br>
+Thanks Everybody!
+</center>
+</div></div>
+<ul>
+<li>Exams are a stressful time. You are not alone!
+<ul>
+<li>Visit <a href="https://students.ubc.ca/health/">student health services’</a> <a href="https://students.ubc.ca/health/mental-health-care-ubc/">mental health resources</a>.</li>
+</ul></li>
+</ul>
+<aside class="notes">
+<ul>
+<li>SEI is due by December 10, but do it now!</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+
+
+<script type="ojs-module-contents">
+eyJjb250ZW50cyI6W119
+</script>
+<div id="exercise-loading-indicator" class="exercise-loading-indicator d-none d-flex align-items-center gap-2">
+<div id="exercise-loading-status" class="d-flex gap-2">
+
+</div>
+<div class="spinner-grow spinner-grow-sm">
+
+</div>
+</div>
+<script type="vfs-file">
+W10=
+</script>
+</section></section>
+    </div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<div class="footer footer-default">
+
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script>
+  <script src="../site_libs/revealjs/dist/reveal.js"></script>
+  <!-- reveal.js plugins -->
+  <script src="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="../site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="../site_libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="../site_libs/revealjs/plugin/reveal-chalkboard/plugin.js"></script>
+  <script src="../site_libs/revealjs/plugin/reveal-drop/drop-runtime.js"></script>
+  <script src="../site_libs/revealjs/plugin/quarto-support/support.js"></script>
+  
+
+  <script src="../site_libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="../site_libs/revealjs/plugin/search/search.js"></script>
+  <script src="../site_libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script src="../site_libs/revealjs/plugin/math/math.js"></script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': false,
+'previewLinksAuto': false,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"\u003ci class=\"fas fa-gear\">\u003c/i>","content":"\u003cul class=\"slide-menu-items\">\n\u003cli class=\"slide-tool-item active\" data-item=\"0\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\">\u003ckbd>f\u003c/kbd> Fullscreen\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"1\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\">\u003ckbd>s\u003c/kbd> Speaker View\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"2\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\">\u003ckbd>o\u003c/kbd> Slide Overview\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"3\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\">\u003ckbd>e\u003c/kbd> PDF Export Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"4\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\">\u003ckbd>r\u003c/kbd> Scroll View Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"5\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.toggleChalkboard(event)\">\u003ckbd>b\u003c/kbd> Toggle Chalkboard\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"6\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.toggleNotesCanvas(event)\">\u003ckbd>c\u003c/kbd> Toggle Notes Canvas\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"7\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.downloadDrawings(event)\">\u003ckbd>d\u003c/kbd> Download Drawings\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"8\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\">\u003ckbd>?\u003c/kbd> Keyboard Help\u003c/a>\u003c/li>\n\u003c/ul>"}],"openButton":true,"openButtonLabel":"Slide menu"},
+'chalkboard': {"buttons":true},
+'drop': {"button":true,"shortcut":"`","engine":"pyodide","webr":{"packages":[]},"pyodide":{"packages":[]}},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: true,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: 'c/t',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: false,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'none',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'default',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'none',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1280,
+
+        height: 720,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 0.1,
+
+        math: {
+          mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js',
+          config: 'TeX-AMS_HTML-full',
+          tex2jax: {
+            inlineMath: [['\\(','\\)']],
+            displayMath: [['\\[','\\]']],
+            balanceBraces: true,
+            processEscapes: false,
+            processRefs: true,
+            processEnvironments: true,
+            preview: 'TeX',
+            skipTags: ['script','noscript','style','textarea','pre','code'],
+            ignoreClass: 'tex2jax_ignore',
+            processClass: 'tex2jax_process'
+          },
+        },
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, RevealChalkboard, RevealDrop, QuartoSupport,
+
+          RevealMath,
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    <script type="ojs-module-contents">
+    eyJjb250ZW50cyI6W119
+    </script>
+    <script type="module">
+    if (window.location.protocol === "file:") { alert("The OJS runtime does not work with file:// URLs. Please use a web server to view this document."); }
+    window._ojs.paths.runtimeToDoc = "../../slides";
+    window._ojs.paths.runtimeToRoot = "../..";
+    window._ojs.paths.docToRoot = "..";
+    window._ojs.selfContained = false;
+    window._ojs.runtime.interpretFromScriptTags();
+    </script>
+    <script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
+          }
+          return false;
+        }
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Copied!");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Copied!");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
+          }
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+          const outerScaffold = trigger.parentElement.cloneNode(true);
+          const codeEl = outerScaffold.querySelector('code');
+          for (const childEl of codeEl.children) {
+            if (isCodeAnnotation(childEl)) {
+              childEl.remove();
+            }
+          }
+          return codeEl.innerText;
+        }
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp("https:\/\/ubc-cs\.github\.io\/cpsc203");
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+          window.quartoDecorateExternalLinks = function (root) {
+         var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+              if (!link.classList.contains('no-external-icon')) {
+              }
+            }
+          }
+          };
+          window.quartoDecorateExternalLinks(window.document);
+        // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+        // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+        const hideOnEscAndFocusOut = {
+          name: 'hideOnEscAndFocusOut',
+          defaultValue: true,
+          fn(instance) {
+            const dismiss = () => {
+              // A show scheduled by the trigger delay would otherwise reopen it
+              instance.clearDelayTimeouts();
+              instance.hide();
+            };
+            const onKeyDown = (event) => {
+              if (event.key !== 'Escape') {
+                return;
+              }
+              // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+              // except an open reveal.js slide menu, which Esc should close too.
+              // The menu handles keys only when its keyboard option is on.
+              const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+                window.Reveal.getConfig().menu?.keyboard !== false;
+              if (!menuHandlesEsc) {
+                event.stopPropagation();
+              }
+              if (instance.popper.contains(window.document.activeElement)) {
+                // Disabled while refocusing so the focus trigger does not reopen it
+                instance.disable();
+                instance.reference.focus();
+                instance.enable();
+              }
+              dismiss();
+            };
+            const onFocusOut = (event) => {
+              const target = event.relatedTarget;
+              if (target && !instance.reference.contains(target) &&
+                  !instance.popper.contains(target)) {
+                dismiss();
+              }
+            };
+            // On the trigger too: a click trigger (code-annotations: select) has no
+            // blur handling. Attached for the instance's lifetime so leaving the
+            // trigger also cancels a show still pending on the trigger delay.
+            instance.reference.addEventListener('focusout', onFocusOut);
+            return {
+              onShow() {
+                window.document.addEventListener('keydown', onKeyDown, true);
+                instance.popper.addEventListener('focusout', onFocusOut);
+              },
+              onHide() {
+                window.document.removeEventListener('keydown', onKeyDown, true);
+                instance.popper.removeEventListener('focusout', onFocusOut);
+              },
+              onDestroy() {
+                instance.reference.removeEventListener('focusout', onFocusOut);
+              },
+            };
+          },
+        };
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+            plugins: [hideOnEscAndFocusOut],
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script>
+    
+
+</body></html>

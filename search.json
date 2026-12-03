@@ -3621,109 +3621,368 @@
     "text": "Voronoi Diagram Summary\n\nVoronoi diagrams: Region which is closest to a given point.\n\nLoop-based algorithm: Simple but slow.\nQueue-based algorithm: FIFO processing “visits” each pixel just once.\n\n\n\n\nComplexity analysis: Queues may be harder to count than loops.\n\n\n\n\n\n\nFlood-fill algorithm:\n\nGrow outward from center(s).\nSynchronization of “outward” by a queue.\n\nPreview of graphs: How do we know what to visit next?\n\nNodes and neighbours.\nBreadth-first search.\n\n\n\n\n\n\nVisualization of the internet circa 2003. Nodes are routers (roughly corresponding to local networks) and edges are connections."
   },
   {
-    "objectID": "slides/13_tue_socnet.html#announcements",
-    "href": "slides/13_tue_socnet.html#announcements",
+    "objectID": "slides/13_thu_summary.html#text-as-data-graphs",
+    "href": "slides/13_thu_summary.html#text-as-data-graphs",
+    "title": "Programming, problem solving, and algorithms",
+    "section": "Text as Data: Graphs",
+    "text": "Text as Data: Graphs\nCreating a social network for characters in a text.\n\nFinish up slides and class activity from last lecture."
+  },
+  {
+    "objectID": "slides/13_thu_summary.html#course-topics-1",
+    "href": "slides/13_thu_summary.html#course-topics-1",
+    "title": "Programming, problem solving, and algorithms",
+    "section": "Course Topics 1",
+    "text": "Course Topics 1\n\nComplexity: Asymptotics and big-O.\nData representation: Binary can represent any number and hence any other data.\nLists.\n\nMutation, references, aliasing, deepcopy(), and Python Tutor.\nList comprehensions.\n\nCompound data types: NamedTuple, list, tuple, DataClass, dict.\nDataframes and pandas for tabular data.\nDictionaries as key-value pairs.\n\nCounter and defaultdict.\nNumerous algorithm templates / patterns.\nEfficiency.\n\n\n\n\nA list of what I think are important topics that we covered during the term.\nProvided for your reference, but there is no need to memorize or even dwell on it.\nInstead, let’s look at the big picture… (skip over the other “course topics” slides)"
+  },
+  {
+    "objectID": "slides/13_thu_summary.html#course-topics-2",
+    "href": "slides/13_thu_summary.html#course-topics-2",
+    "title": "Programming, problem solving, and algorithms",
+    "section": "Course Topics 2",
+    "text": "Course Topics 2\n\nGraphs: Representing relationships.\n\nVoronoi diagrams, algorithmic art, queues, deque, breadth first search (BFS).\nNodes and edges, list and adjacency matrix representations.\nMarkov chains, Markov transition matrix, data-based music generation.\nState space graphs, games (tic-tac-toe and sudoku), constructing graphs on the fly, depth first search (DFS).\nMaps and geospatial data, OpenStreetMap, osmnx, networkX, folium.\nSingle source shortest path, Dijkstra’s algorithm, priority queues.\nComplexity of BFS / DFS vs Dijkstra’s algorithm.\nTraveling salesperson problem (TSP), problems whose complexity quickly becomes impractical to solve, brute-force generate and test."
+  },
+  {
+    "objectID": "slides/13_thu_summary.html#course-topics-3",
+    "href": "slides/13_thu_summary.html#course-topics-3",
+    "title": "Programming, problem solving, and algorithms",
+    "section": "Course Topics 3",
+    "text": "Course Topics 3\n\nText as data\n\nThe natural language processing (NLP) pipeline: tokenization, pre-processing, POS and NER tagging, spaCy.\nText to graphs: syntactic dependency and social network.\n\n\n\n\n\nAlong the way, various asides:\n\nElegance in algorithms.\nPros and cons of marimo vs jupyter.\nA lot of incidental matplotlib for plotting.\nPIL (Pillow) module for images.\n\n\n\n\nMore asides:\n\nPython magic (dunder) methods.\nClass hierarchies.\niterable and hashable interfaces.\nAlgorithm invariants.\nAlgorithmic complexity: P and NP."
+  },
+  {
+    "objectID": "slides/13_thu_summary.html#dont-miss-the-forest-for-the-trees",
+    "href": "slides/13_thu_summary.html#dont-miss-the-forest-for-the-trees",
+    "title": "Programming, problem solving, and algorithms",
+    "section": "Don’t Miss the Forest for the Trees",
+    "text": "Don’t Miss the Forest for the Trees\n\n\n\n\nYou care about information.\nPrograms can process data.\n\n\n\nIn this course we talked a lot about data structures; algorithms; and the Python language, libraries, and tools.\nBut whenever you encounter a new problem / task, you should start with the information (input and output) that you care about.\n\nStart with examples and test cases.\nThen you think about how to represent the information.\nThen think about whether you have seen a similar problem before.\nThen look to see if there is a library for that.\nFinally you can think about the code to get the job done."
+  },
+  {
+    "objectID": "slides/13_thu_summary.html#the-training-wheels",
+    "href": "slides/13_thu_summary.html#the-training-wheels",
+    "title": "Programming, problem solving, and algorithms",
+    "section": "The Training Wheels",
+    "text": "The Training Wheels\n\n\nIn CPSC 103 / 110:\n\nOne data type for each category of information.\nOne code template for each data type.\nFocus on correctness.\nComplexity is irrelevant.\n\n\n\n\nphoto by Chad Miller, CC BY-SA 2.0\n\n\n\n\nWeren’t you ever so proud of yourself when you figured out all those data types…\nIn that early course we also spent a lot of time before we got to the trickier data types (compound and arbitrary-sized). Now we are only really interested in the latter."
+  },
+  {
+    "objectID": "slides/13_thu_summary.html#taking-off-the-training-wheels",
+    "href": "slides/13_thu_summary.html#taking-off-the-training-wheels",
+    "title": "Programming, problem solving, and algorithms",
+    "section": "Taking Off the Training Wheels",
+    "text": "Taking Off the Training Wheels\nIn CPSC 203:\n\nDifferent ways of storing the same category of information.\n\nCompound data could be stored as NamedTuples / DataClasses, lists / tuples, or dictionaries.\nArbitrary data could be stored as lists, key-value pairs, graphs, arrays, …\nAlso library specific data types: dataframes, PIL, osmnx, networkx, nlp & doc.\n\nDifferent code templates (patterns) for the same data type…\n\n\n\n\nShow HtDP page, and highlight the updates.\n\nAdmit that I haven’t updated the dictionary stuff, and I still need to add graphs.\n\nChoice of representation will (ideally) depend on:\n\nCorrectness (don’t lose or corrupt important information).\nEfficiency (memory and/or time).\nWhat other people have already done.\nConvenience / familiarity / form of the raw information / random chance (shudder).\n\n\n\n\nimage copyright Jamie Zawinski"
+  },
+  {
+    "objectID": "slides/13_thu_summary.html#example-key-value-patterns",
+    "href": "slides/13_thu_summary.html#example-key-value-patterns",
+    "title": "Programming, problem solving, and algorithms",
+    "section": "Example Key-Value Patterns",
+    "text": "Example Key-Value Patterns\nDictionaries give you fast lookup by key — whether you have 100 items or 100,000.\n\n\n\nPattern\nUse Case\nTechnique\n\n\n\n\nRecord\nStore named fields\n{\"name\": ..., \"age\": ...}\n\n\nMembership\nTrack what we’ve seen\nseen[x] = True\n\n\nCounting\nCount occurrences\nCounter(items)\n\n\nComplement\nFind pairs\nStore & check complements\n\n\nGrouping\nOrganize by category\ndefaultdict(list)\n\n\nTranslation\nConvert values\nDirect key → value mapping\n\n\n⋮\n⋮\n⋮\n\n\n\n\n\nThis list is definitely not comprehensive."
+  },
+  {
+    "objectID": "slides/13_thu_summary.html#example-graph-patterns",
+    "href": "slides/13_thu_summary.html#example-graph-patterns",
+    "title": "Programming, problem solving, and algorithms",
+    "section": "Example Graph Patterns",
+    "text": "Example Graph Patterns\nGraphs represent entities (nodes) and relationships between them (edges).\n\n\n\nPattern\nUse Case\nTechnique\n\n\n\n\nNearest solution\nVoronoi regions\nbreadth first search / queue\n\n\nMarkov chains\nalgorithmic music\nprobabilistic next node\n\n\nAny solution\nsolving games\ndepth first search / stack\n\n\nShortest paths\nmap routing\nDijkstra / priority queue\n\n\nShortest tour\ntraveling salesperson\ngenerate and test\n\n\nVisualizing relationships\nsocial networks\nextract and plot\n\n\n⋮\n⋮\n⋮\n\n\n\n\n\nAgain, this list is not comprehensive by any means.\nWe may have done the visualizing relationships pattern last, but it is probably the most common and useful graph pattern."
+  },
+  {
+    "objectID": "slides/13_thu_summary.html#whats-a-person-to-do",
+    "href": "slides/13_thu_summary.html#whats-a-person-to-do",
+    "title": "Programming, problem solving, and algorithms",
+    "section": "What’s a Person to Do?",
+    "text": "What’s a Person to Do?\nFirst: Get it Right!\n\nCorrectness should always be your primary goal.\n\nEven defining what is correct may be difficult.\nTest, test, test.\n\nOnce you have it correct:\n\nLeave it alone if it is already fast enough.\nFigure out where all the time is being spent.\nExplore alternative algorithms / representations.\n\n\n\n\nErroneous specification (not knowing what is correct) is a much more common cause of software failure than vanilla bugs.\nTest when you write the code, test again when you change the code, test again when a butterfly flaps its wings in Brazil…\nPremature optimization is the root of all evil.\nWe haven’t really given you the tools to perform these optimization steps for any but the simplest cases.\n\nHopefully you now know enough to work with an expert / AI to explore options and understand what is going on (at least at a high level).\n\nOnce the alternative is created, you have the original available for even more extensive testing…"
+  },
+  {
+    "objectID": "slides/13_thu_summary.html#where-to-now",
+    "href": "slides/13_thu_summary.html#where-to-now",
+    "title": "Programming, problem solving, and algorithms",
+    "section": "Where to Now?",
+    "text": "Where to Now?\nIf you would like to learn more (as formal coursework):\n\nCPSC 330: Applied Machine Learning.\nCPSC 368: Databases in Data Science.\nCPSC 430 or DSCI 430: Ethics.\nVarious undergraduate DSCI courses.\nAI 100: Introduction to Artificial Intelligence.\n\nIf you would like to learn more (informally): An arbitrary-sized amount of information on algorithms, problem solving and prrogramming is available online!"
+  },
+  {
+    "objectID": "slides/13_thu_summary.html#final-reminders",
+    "href": "slides/13_thu_summary.html#final-reminders",
+    "title": "Programming, problem solving, and algorithms",
+    "section": "Final Reminders",
+    "text": "Final Reminders\n\n\n\nExamlet 5 window closes Monday December 7.\nProject 3 (Campus Walks) due on Monday December 7. Four days left!\nFinal exam window is Monday December 14 to Saturday December 19.\n\n\n\nComplete your SEI Surveys.\n\n\n\n\n\nThanks Everybody!\n\n\n\nExams are a stressful time. You are not alone!\n\nVisit student health services’ mental health resources.\n\n\n\n\nSEI is due by December 10, but do it now!"
+  },
+  {
+    "objectID": "slides/08_thu_graphs.html#announcements",
+    "href": "slides/08_thu_graphs.html#announcements",
     "title": "Programming, problem solving, and algorithms",
     "section": "Announcements",
-    "text": "Announcements\n\nProject 3 (Campus Walks) due Monday December 7. Six days left!\nThis week: No labs, no POTW.\n\nMost lab sections still staffed as office hours. See Piazza.\n\nExamlet 5 window is Thursday December 3 to Monday December 7 (after last lecture).\nFeeling overwhelmed? You are not alone!\n\nVisit student health services’ mental health resources."
+    "text": "Announcements\n\nExamlet 3 today through Monday.\nLab 7 (in-place list manipulation) and POTW 7 (numpy arrays) due Sunday.\nProject 2 (Game of Life) released, due Monday November 16.\n\nOne week grace period for projects at 50% credit.\n\nFinal exam:\n\nBooking opens Tuesday December 1.\nSlots available Tuesday December 15 through Saturday December 19 (inclusive).\n\nFeeling overwhelmed? You are not alone!\n\nVisit student health services’ mental health resources."
   },
   {
-    "objectID": "slides/13_tue_socnet.html#where-are-we",
-    "href": "slides/13_tue_socnet.html#where-are-we",
+    "objectID": "slides/08_thu_graphs.html#graphs-a-model-for-representing-relationships-between-entities",
+    "href": "slides/08_thu_graphs.html#graphs-a-model-for-representing-relationships-between-entities",
     "title": "Programming, problem solving, and algorithms",
-    "section": "Where are we?",
-    "text": "Where are we?\n\nLast class:\n\nUse natural language processing (NLP) tool spaCy.\nBreak text string into tokens.\nPre-process tokens to remove elements / features which are less relevant to understanding the text.\n\nToday:\n\nAdd part of speech (POS) labels to tokens\nAdd named entity recognition (NER) labels to tokens.\nUse NER and textual proximity to hypothesize the character’s social network.\n\n\n\n\nIf necessary, go back and finish the pre-processing demo from last class.\nWe distinguished rule-based and statistical model-based (learned) processing steps in the previous class.\n\nThe POS, dependency and NER processors we discuss today are all learned.\nWe will construct a social network based on a simple rule (and it will produce terrible results)."
+    "section": "Graphs: A Model for Representing Relationships between Entities",
+    "text": "Graphs: A Model for Representing Relationships between Entities\n\nNodes or vertices represent entities.\nEdges denote a relationship.\nNodes are neighbours if they share an edge.\n\n\n\n\n\n\nHow many nodes does this graph have?\nHow many edges does this graph have?\nWhat are the neighbours of B?\nThere are many variations; for example:\n\nEdges can be directional.\nNodes may be disconnected.\nThere may be multiple edges between two nodes."
   },
   {
-    "objectID": "slides/13_tue_socnet.html#parts-of-speech",
-    "href": "slides/13_tue_socnet.html#parts-of-speech",
+    "objectID": "slides/08_thu_graphs.html#graphs-representation-for-humans",
+    "href": "slides/08_thu_graphs.html#graphs-representation-for-humans",
     "title": "Programming, problem solving, and algorithms",
-    "section": "Parts of Speech",
-    "text": "Parts of Speech\n\nWe can divide the parts of speech into two classes:\n\nOpen class: new words are frequently added: nouns, verbs, adjectives, adverbs.\nClosed class: drawn from a fixed and finite set: prepositions, determiners, articles, conjunctions, pronouns, interjections.\n\nNouns further subdivide into\n\nProper: Ian, Vancouver, The University of British Columbia, Earth Sciences Building, Pacific Ocean, …\nCommon: professor, city, university, skyscraper, ocean, …\n\n\n\n\nWe’re restricting ourselves to English parts of speech at this point, although other languages have similar structures.\nThere are many more ways of categorizing the parts of speech and even the subset of nouns\n\nOur goal is to build the social network, so we are focusing on those divisions which will get us through POS and NER as quickly as possible."
+    "section": "Graphs: Representation for Humans",
+    "text": "Graphs: Representation for Humans\nA graph is a pair of lists \\(G = (V,E)\\).\n\nThe nodes / vertices \\(V = \\{ v_i \\}\\).\nThe edges are pairs of nodes \\(E = \\{ (v_i, v_j) \\}\\).\n\n\n\n\n\nYes, in CS we almost always use the letter \\(V\\) even though we often call them nodes rather than vertices.\nWork through the representation:\n\n\\(V = \\{ E, C, A, D, B, F \\}\\)\n\\(E = \\{ (E,C), (C,A), (C,D), (A,B), (D,B), (B,F) \\}\\)\n\nDoes the order of the nodes / edge-pairs matter? No.\nDoes the order of nodes within an edge pair matter? Not if edges are bi-directional / the graph is undirected."
   },
   {
-    "objectID": "slides/13_tue_socnet.html#spacy-pos-two-levels",
-    "href": "slides/13_tue_socnet.html#spacy-pos-two-levels",
+    "objectID": "slides/08_thu_graphs.html#surprise-we-have-already-been-using-a-graph",
+    "href": "slides/08_thu_graphs.html#surprise-we-have-already-been-using-a-graph",
     "title": "Programming, problem solving, and algorithms",
-    "section": "spaCy POS: Two Levels",
-    "text": "spaCy POS: Two Levels\nWith spaCy POS tagging we get two levels of detail for every token:\n\n\n\nAttribute\nGrain\nExample values\n\n\n\n\ntoken.pos_\nCoarse (universal dependencies)\nNOUN, VERB, PROPN, ADJ, ADP\n\n\ntoken.tag_\nFine (Penn Treebank)\nNN, VBD, NNP, JJ, IN\n\n\n\n\n\nPOS coarse grained labeling for the sentence “Emma lost no time.” is:\n[('Emma', 'PROPN'), ('lost', 'VERB'),\n ('no',   'DET'),   ('time', 'NOUN'), ('.', 'PUNCT')]\n\nPROPN: proper nouns might be named entities (or parts thereof).\n\n\n\nWhy are there underscores in the attributes pos_ and tag_? Because spaCy hashes everything, so the attributes called pos and tag will show hash values (integers) which are not very human readable.\nA treebank is a text corpus in which the text elements have been annotated with syntactic and/or semantic structure. Used as training data for ML labeling models.\n\nThe Penn Treebank is a particular treebank which annotates phrase structure using 36 different tags to give more detailed information than basic POS annotation."
+    "section": "Surprise: We Have Already Been Using a Graph",
+    "text": "Surprise: We Have Already Been Using a Graph\nConsider the neighbourhood of a pixel in our Voronoi algorithm.\n\nEach pixel is a node in a graph.\nEdges of central pixel (denoted by “+”) shown in red.\nEdges of all other pixels shown in black.\n\n\n\n\n\n\n                    \n\nOur original visualization\n\n\n\n\n\n                                                                        \n\n4 neighbours\n\n\n\n\n\n                                                                                                                     \n\n8 neighbours"
   },
   {
-    "objectID": "slides/13_tue_socnet.html#pos-tagging-is-hard",
-    "href": "slides/13_tue_socnet.html#pos-tagging-is-hard",
+    "objectID": "slides/08_thu_graphs.html#the-internet-circa-2003",
+    "href": "slides/08_thu_graphs.html#the-internet-circa-2003",
     "title": "Programming, problem solving, and algorithms",
-    "section": "POS Tagging is Hard",
-    "text": "POS Tagging is Hard\nThe word “curling” can be three different things depending on context:\n\n“Plug in the curling iron”: adjective (ADJ)\n“My grandfather went to curling”: noun (NOUN)\n“The ivy is curling around the tree”: verb (VERB)\n\nWhat about “I want to learn curling”?\n\n\nPOS is easy: It must be a noun. Not clear which version of the noun though.\nWe do not need to understand the semantics (the meaning of the words) to extract the coarse level POS."
+    "section": "The Internet, circa 2003",
+    "text": "The Internet, circa 2003\n\n\n\n\nIn this case:\n\n\\(V\\): The routers which communicate between local networks.\n\\(E\\): Identify which routers are connected together.\n\nThe degree of a vertex is the number of edges to which it connects.\n\n\nDegree is the number of neighbours / adjacent vertices (in an undirected graph)."
   },
   {
-    "objectID": "slides/13_tue_socnet.html#pos-to-syntactic-dependency",
-    "href": "slides/13_tue_socnet.html#pos-to-syntactic-dependency",
+    "objectID": "slides/08_thu_graphs.html#a-conflict-graph",
+    "href": "slides/08_thu_graphs.html#a-conflict-graph",
     "title": "Programming, problem solving, and algorithms",
-    "section": "POS to Syntactic Dependency",
-    "text": "POS to Syntactic Dependency\nGiven POS, we can then use spaCy’s Dependency Parsing to construct a parse tree for sentences.\n\nIdentifies the (syntactic) relationship between the words.\n\n\n\n\nWe won’t pursue this processing step further, but notice that it produces a directed graph."
+    "section": "A Conflict Graph",
+    "text": "A Conflict Graph\nThe nodes of this graph are labelled by their shape and colour.\n\n\n\n\n\n\\(V\\): Courses at the university.\n\\(E\\): Connect courses with a common student enrolled in both.\n\nLabels can be attached to nodes or edges to capture features of the underlying problem.\n\nWhat is special about this labelling?\n\n\n\nAll graphs give at least a unique label / name to each node so that we can tell the nodes apart; for example, the indexes of the pixels in our Voronoi art. Additional labels (not necessarily unique) can help to solve the underlying problem; for example, the colour of the pixels.\nHint: Don’t look at the three red boxes in the upper right. They look connected but they are actually overlapping edges.\nBecause no two courses with the same label are connected by an edge, this graph represents a feasible exam scheduling (each label is a different exam time).\nVertex labeling problem: In this case the labels are chosen by the algorithm. Unfortunately, there is no efficient algorithm known for creating an optimal labelling. We could try to loop through all possible labellings, but that would be infeasibly slow."
   },
   {
-    "objectID": "slides/13_tue_socnet.html#from-pos-to-named-entities",
-    "href": "slides/13_tue_socnet.html#from-pos-to-named-entities",
+    "objectID": "slides/08_thu_graphs.html#a-weighted-graph",
+    "href": "slides/08_thu_graphs.html#a-weighted-graph",
     "title": "Programming, problem solving, and algorithms",
-    "section": "From POS to Named Entities",
-    "text": "From POS to Named Entities\n\nPOS tagging labels every token individually.\nNamed entities are often multi-word spans: “Mr. Knightley”, “Hartfield”, “Emma Woodhouse”\n\n\n\nNER in spaCy goes beyond POS in two ways:\n\nTokens are grouped into spans which refer to a single entity.\nEntities are assigned a category.\n\n\n\n\n\n\n\n\n\n\nWe saw that POS identifies proper nouns, but it does so for each token individually."
+    "section": "A Weighted Graph",
+    "text": "A Weighted Graph\n\n\n\n\n\n\\(V\\): Major characters in The Office.\n\\(E\\): Conversations. Weight denotes the number of conversations.\n\nA graph is complete if it contains all possible edges.\n\nIs this graph complete?\n\nHow many edges in a complete graph of \\(n\\) vertices?\n\n\nIt is not complete: Look at Jan and Holly.\nEvery node connects to every other node: \\(n(n-1)\\). But that double counts each edge, so divide by 2. - Looks like \\(O(n^2)\\)."
   },
   {
-    "objectID": "slides/13_tue_socnet.html#practice-ner",
-    "href": "slides/13_tue_socnet.html#practice-ner",
+    "objectID": "slides/08_thu_graphs.html#rush-hour-game",
+    "href": "slides/08_thu_graphs.html#rush-hour-game",
     "title": "Programming, problem solving, and algorithms",
-    "section": "Practice NER",
-    "text": "Practice NER\n\nUnderline all of the proper nouns (named entities) in this text:\n\nHarriet Smith’s intimacy at Hartfield was soon a settled thing. Quick and decided in her ways, Emma lost no time in inviting, encouraging, and telling her to come very often; and as their acquaintance increased, so did their satisfaction in each other. As a walking companion, Emma had very early foreseen how useful she might find her. In that respect Mrs. Weston’s loss had been important. Her father never went beyond the shrubbery, where two divisions of the ground sufficed him for his long walk, or his short, as the year varied; and since Mrs. Weston’s marriage her exercise had been too much confined. She had ventured once alone to Randalls, but it was not pleasant; and a Harriet Smith, therefore, one whom she could summon at any time to a walk, would be a valuable addition to her privileges. But in every respect, as she saw more of her, she approved her, and was confirmed in all her kind designs.\nTypical categories of entities are PERSON, LOCATION, ORGANIZATION. Think about how you might discover each of the entities using a program."
+    "section": "Rush Hour Game",
+    "text": "Rush Hour Game\n\n\n\n\n\n\n\\(V\\): State of the board / position of all cars / configuration.\n\\(E\\): Connect two configurations if there is a legal move between them.\n\nA path is a sequence of vertices with an edge between every adjacent pair of vertices.\n\n\n\nTry to get the red car out through the exit. Vehicles can only move up/down or left/right.\nGreen blobs are a path to a solution."
   },
   {
-    "objectID": "slides/13_tue_socnet.html#aside-labelling-multi-token-entities-iob-encoding",
-    "href": "slides/13_tue_socnet.html#aside-labelling-multi-token-entities-iob-encoding",
+    "objectID": "slides/08_thu_graphs.html#social-network-cindas-facebook-in-2012",
+    "href": "slides/08_thu_graphs.html#social-network-cindas-facebook-in-2012",
     "title": "Programming, problem solving, and algorithms",
-    "section": "Aside: Labelling Multi-Token Entities: IOB Encoding",
-    "text": "Aside: Labelling Multi-Token Entities: IOB Encoding\nIn spaCy, NER marks which tokens belong to an entity using IOB tags:\n\n\n\nTag\nMeaning\nExample\n\n\n\n\nB\nBeginning of an entity\n('Harriet', 'B', 'PERSON')\n\n\nI\nInside (continuing) an entity\n('Smith', 'I', 'PERSON')\n\n\nO\nOutside — not part of any entity\n('was', 'O', '')\n\n\n\n\n\nSo “Harriet Smith was late” becomes:\n[('Harriet', 'B', 'PERSON'), ('Smith', 'I', 'PERSON'),\n ('was',     'O', ''),       ('late',  'O', '')]"
+    "section": "Social Network (Cinda’s Facebook in 2012)",
+    "text": "Social Network (Cinda’s Facebook in 2012)\n\n\n\n\n\n\\(V\\): Cinda’s friends.\n\\(E\\): Connect friends who are friends of each other.\n\nA graph is connected if there is a path between any pair of vertices.\nA connected component is a subgraph which is connected.\n\n\n\nClusters are hometown, extended family, workplace, …\nAll friends are actually connected through Cinda, but in this graph Cinda’s edges do not appear. There are a few disconnected nodes.\nWhen we refer to a connected component, we typically make them as big as possible.\nDraw an example graph with disconnected components."
   },
   {
-    "objectID": "slides/13_tue_socnet.html#ner-with-spacy",
-    "href": "slides/13_tue_socnet.html#ner-with-spacy",
+    "objectID": "slides/08_thu_graphs.html#state-machine-is-a-number-divisible-by-seven",
+    "href": "slides/08_thu_graphs.html#state-machine-is-a-number-divisible-by-seven",
     "title": "Programming, problem solving, and algorithms",
-    "section": "NER with spaCy",
-    "text": "NER with spaCy\nLaunch Class Activity: Extracting Social Networks in PrairieLearn.\nThe marimo notebook ner_nb.py contains code to:\n\nPerform POS and NER on some example texts.\nVisualize some features of the results.\n\nAfter reading through and running the code, see if you can answer the “NER Comprehension Questions” quiz in PL."
+    "section": "State Machine: Is a Number Divisible by Seven?",
+    "text": "State Machine: Is a Number Divisible by Seven?\n\n\n\n\n\nStart at the circle node at the top.\nRead the number from left to right.\nFor each digit \\(d\\) in the given number, follow \\(d\\) blue / solid edges in succession.\nAs you move from one digit to the next, follow 1 red / dashed edge.\nIf you end up back at the circle node, your number is divisible by 7.\n\nConsider the number 3703.\nIn a directed graph, edges connect nodes only in one direction.\n\n\n\nHow do you check for divisible by 2 / 5? Check last digit.\nDivisible by 3? Sum the digits and check if that is divisible by 3. Use recursion.\nDivisible by 4? Check if last two digits are divisible by 4.\nDivisible by 6? Divisible by 3 and 2.\n\nNote that even though all nodes are connected to two blue and two red edges, one is incoming and one is outgoing."
   },
   {
-    "objectID": "slides/13_tue_socnet.html#inferring-a-social-network",
-    "href": "slides/13_tue_socnet.html#inferring-a-social-network",
+    "objectID": "slides/08_thu_graphs.html#the-stanford-bunny",
+    "href": "slides/08_thu_graphs.html#the-stanford-bunny",
     "title": "Programming, problem solving, and algorithms",
-    "section": "Inferring a Social Network?",
-    "text": "Inferring a Social Network?\nGiven a list of tokens corresponding to characters in the text:\n\nHow might we infer the social connections between them?\nHow might we represent those social connections?\n\n\n\nTextual proximity is an obvious answer, but also conversations, spatial proximity, family ties, collocation in quotes, etc.\nGraphs. Vertices are characters. Edges?"
+    "section": "The Stanford Bunny",
+    "text": "The Stanford Bunny\n\n\n\n\n\n\\(V\\): Points on the surface of the bunny.\n\\(E\\): Connect vertices into triangles.\n\nIn a planar graph, the vertices can be placed on the plane and the graph drawn without any crossing edges.\n\n\nAn early example of a 3D object represented in a computer. Used extensively in academic graphics research.\n\nMore points were kept in regions with high curvature.\nEdges are chosen to try to minimize the distance between the triangles and the actual surface.\nIt is then easy to colour / shade / add hair to little triangles.\nThe whole bunny is not a planar graph, but local patches of it are because it is a triangularization.\nNote that (unlike our previous examples but like our Voronoi images) the vertices have positions in 3D space (a form of label)."
   },
   {
-    "objectID": "slides/13_tue_socnet.html#example-text",
-    "href": "slides/13_tue_socnet.html#example-text",
+    "objectID": "slides/08_thu_graphs.html#graph-explorations",
+    "href": "slides/08_thu_graphs.html#graph-explorations",
     "title": "Programming, problem solving, and algorithms",
-    "section": "Example Text",
-    "text": "Example Text\n\"I'm glad,\" said Anne quickly. \"I couldn't really feel proud of keeping head of little boys and girls of just nine or ten. I got up yesterday spelling 'ebullition.' Josie Pye was head and, mind you, she peeped in her book. Mr. Phillips didn't see her—he was looking at Prissy Andrews—but I did. I just swept her a look of freezing scorn and she got as red as a beet and spelled it wrong after all.\"\n\nWhat names appear?\nWhat pairs should be tallied?\n\n\n\nWe’ll use AS (Anne Shirley, her birth name), JP, TP (Teddy Phillips), PA to save space when we’re sketching our solution here.\n\nConnecting the full names for Anne and Mr. Phillips to the NERs mentioned in this paragraph would be a non-trivial algorithmic exercise in itself.\n\nThe true social connections between these characters cannot be extracted syntactically (eg: without knowing the meaning of the words), and even semantic extraction would be challenging based only on this paragraph."
+    "section": "Graph Explorations",
+    "text": "Graph Explorations\nA graph \\(G\\) is defined by a set of vertices \\(V\\) and a set of edges \\(E\\).\n\nWe will often denote the size of these sets by \\(|V|\\) and \\(|E|\\).\n\nAlgorithm complexity is often described in terms of the number of vertices.\n\nActual execution time usually depends on the number of edges.\nSo how are \\(|V|\\) and \\(|E|\\) related?\n\n\nWhy describe complexity by \\(|V|\\) when it actually depends on \\(|E|\\)?\n\nFor real problems, we often have an estimate or intuition about \\(|V|\\) but not \\(|E|\\).\nFor many problems, we generate \\(E\\) (or even \\(V\\)) on the fly."
   },
   {
-    "objectID": "slides/13_tue_socnet.html#graph-edges",
-    "href": "slides/13_tue_socnet.html#graph-edges",
+    "objectID": "slides/08_thu_graphs.html#demo",
+    "href": "slides/08_thu_graphs.html#demo",
     "title": "Programming, problem solving, and algorithms",
-    "section": "Graph Edges",
-    "text": "Graph Edges\nA simple (albeit unrealistic) rule: Characters whose names occur in the same paragraph are related.\nHow should we extract this information?\n\nFor each pair of characters, look through all paragraphs?\nFor each character, make a list of paragraphs. Then for each pair of characters, look for common paragraphs?\nFor each paragraph, make a list of characters. Then count all pairs?\n\n\n\nHow is this rule unrealistic? Overcount because characters may appear without connection (eg: TP and AS in above paragraph). Undercount because characters in a conversation would not be included (separate paragraphs for each quote).\n\nBut we will use this rule because it is easy to implement as a demo…\n\nWhat is the complexity of each choice?\n\nLet \\(n\\) be the number of characters and \\(p\\) the number of paragraphs.\n\\(O(n^2 p)\\).\n\\(O(np + n^2 p^2)\\)? But the list of paragraphs for most characters will be very short, and we can find intersection using sets in \\(O(p)\\). So technically \\(O(np + n^2 p)\\) but in practical terms \\(O(np + n^2)\\)\n\\(O(p n^2)\\), but again the number of characters in a given paragraph will typically be \\(O(1)\\) so closer to \\(O(p)\\)."
+    "section": "Demo",
+    "text": "Demo\nOpen today’s activity. You’ll work through some graph size calculations.\n\nLaunch Class Activity: Graph Explorations in PrairieLearn.\n\n\nIf possible, work through at least the “How many edges?” question."
   },
   {
-    "objectID": "slides/13_tue_socnet.html#aside-enumerating-all-pairs",
-    "href": "slides/13_tue_socnet.html#aside-enumerating-all-pairs",
+    "objectID": "slides/09_tue_mhall.html#announcements",
+    "href": "slides/09_tue_mhall.html#announcements",
     "title": "Programming, problem solving, and algorithms",
-    "section": "Aside: Enumerating All Pairs",
-    "text": "Aside: Enumerating All Pairs\nGiven a list [1, 2, 3, 4], how do we create a list of all(?) pairs of elements in that list?\n\n\n\n\n\n\nAlternatively, use functions from Python’s itertools module:\n\n\n\n\n\n\n\n\nWe don’t actually want all pairs. We want all pairs without self-pairs and where order doesn’t matter.\n\nThe last is a little tricky to implement, so instead we choose a fixed ordering (in this case, first element must be smaller than second) to avoid repeats.\n\nSee also combinations_with_replacement, permutations, product, and many other interesting ways of combining iterators."
+    "section": "Announcements",
+    "text": "Announcements\n\nPractice Examlet 4 is available.\nLab 8 (memoization) and POTW 8 (mostly Sudoku validity) due Sunday.\nProject 2 (Game of Life) released, due Monday November 16.\n\nTime to get started!\n\nFeeling overwhelmed? You are not alone!\n\nVisit student health services’ mental health resources."
   },
   {
-    "objectID": "slides/13_tue_socnet.html#building-a-social-network-for-a-text",
-    "href": "slides/13_tue_socnet.html#building-a-social-network-for-a-text",
+    "objectID": "slides/09_tue_mhall.html#todays-destination-markov-chains-mcs",
+    "href": "slides/09_tue_mhall.html#todays-destination-markov-chains-mcs",
     "title": "Programming, problem solving, and algorithms",
-    "section": "Building a “Social” Network for a Text",
-    "text": "Building a “Social” Network for a Text\nLaunch Class Activity: Extracting Social Networks in PrairieLearn.\nIn the marimo notebook socnet_nb.py you will write code to:\n\nBreak the text into paragraphs.\nExtract a list of named characters in each paragraph.\nConstruct the pairs of named characters in each paragraph.\nCount the number of times each pair occurs over all paragraphs.\nConstruct a graph with one node for each character and an edge connecting characters who co-occur in paragraphs."
+    "section": "Today’s Destination: Markov Chains (MCs)",
+    "text": "Today’s Destination: Markov Chains (MCs)\n\n\n\nLast class we discussed graphs as a new data type.\n\nEntities were represented by nodes.\nThe relationship between the entities was represented by edges between nodes.\n\nMarkov chains (or Markov processes) are a model for systems which evolve probabilistically.\nMCs can be represented as a graph\n\nThe nodes are the current state of the system.\nThe edges capture the probabilistic evolution to the next state.\n\n\n\n\n\nAndrey Markov\n\n\n\n\nMCs are a big deal in the modeling world, and there are entire courses devoted to studying them.\nParticularly relevant in AI, NLP and LLMs.\nWe are going to end up with an MC model, a representation of that MC which doesn’t look like a graph, and finally a graph representation.\nThen we will look at code to construct the latter two."
+  },
+  {
+    "objectID": "slides/09_tue_mhall.html#following-ada",
+    "href": "slides/09_tue_mhall.html#following-ada",
+    "title": "Programming, problem solving, and algorithms",
+    "section": "Following Ada",
+    "text": "Following Ada\n\n\n\n\nAda Lovelace\n\n\nSupposing, for instance, that the fundamental relations of pitched sounds in the science of harmony and of musical composition were susceptible of such expression and adaptations,\nthe engine might compose elaborate and scientific pieces of music of any degree of complexity or extent.\n(Ada Lovelace – 1842)\n\n\n\nAI generated music (and other creative products) is hot in the news today, but the idea has a surprisingly long history.\nWidely credited as being the first computer programmer.\nWorked with Charles Babbage, who proposed the first general purpose (albeit mechanical) computer, the “analytical engine”.\nLady Lovelace recognized that it could be used for purposes other than just calculating standard mathematical formulas.\n\nThat its numbers could encode other information!"
+  },
+  {
+    "objectID": "slides/09_tue_mhall.html#prelude",
+    "href": "slides/09_tue_mhall.html#prelude",
+    "title": "Programming, problem solving, and algorithms",
+    "section": "Prelude",
+    "text": "Prelude\n\n\n\n\n\nIt is not music – there is no sound.\nIt is a human readable representation of music.\n\nA trained person (or computer) could convert it into sound.\nExcellent example of a legacy representation which has all sorts of weird quirks.\n\nHow might we create a new piece of music using this piece as a guide?"
+  },
+  {
+    "objectID": "slides/09_tue_mhall.html#note-probabilities",
+    "href": "slides/09_tue_mhall.html#note-probabilities",
+    "title": "Programming, problem solving, and algorithms",
+    "section": "Note Probabilities",
+    "text": "Note Probabilities\n\n\n\n\n\n\n\n\n\nNote\nCount\nProb\n\n\n\n\nC\n3\n0.12\n\n\nD\n10\n0.38\n\n\nE\n11\n0.42\n\n\nG\n2\n0.08\n\n\ntotal\n26\n1.00\n\n\n\n\n\n\nWe’ll keep the same rhythm (note lengths) and just replace the pitch of the notes.\nWe could choose notes randomly according to how often they appear in the piece.\n\nHow do we get from counts to probabilities?\n\nBut there are patterns that would not capture.\n\nC always appears at the end of a E-D-C downward sequence.\nE is almost always followed by another E.\nD is often followed by another D but not as often as the E pattern."
+  },
+  {
+    "objectID": "slides/09_tue_mhall.html#note-transition-probabilities",
+    "href": "slides/09_tue_mhall.html#note-transition-probabilities",
+    "title": "Programming, problem solving, and algorithms",
+    "section": "Note Transition Probabilities",
+    "text": "Note Transition Probabilities\n\n\n\n\n\n\n\n\n\n\n\n\nC\nD\nE\nG\n\n\n\n\nC\n0\n2\n0\n0\n\n\nD\n3\n3\n4\n0\n\n\nE\n0\n5\n5\n1\n\n\nG\n0\n0\n1\n1\n\n\n\n\n\n\n\n\n\n\nC\nD\nE\nG\n\n\n\n\nC\n0.00\n1.00\n0.00\n0.00\n\n\nD\n0.30\n0.30\n0.40\n0.00\n\n\nE\n0.00\n0.45\n0.45\n0.10\n\n\nG\n0.00\n0.00\n0.50\n0.50\n\n\n\n\n\n\n\nStill keeping the same rhythm.\nFrom row to column.\nHow do we get from counts to probabilities?\n\nNote that each row sums to 1.0.\n\nNow we capture short (two note) patterns:\n\nC is always followed by D.\nE is usually followed by D or E, but occasionally G.\nD might be anything other than G."
+  },
+  {
+    "objectID": "slides/09_tue_mhall.html#visualizing-the-markov-chain",
+    "href": "slides/09_tue_mhall.html#visualizing-the-markov-chain",
+    "title": "Programming, problem solving, and algorithms",
+    "section": "Visualizing the Markov Chain",
+    "text": "Visualizing the Markov Chain\n\n\n\nTransition table / matrix is a representation of an MC model.\nAlternative representation using directed graph:\n\nEach node is a state of the model.\nEach directed edge is labelled with the probability of the corresponding transition.\n\n\n\n\n\n\n\nC\nD\nE\nG\n\n\n\n\nC\n0.00\n1.00\n0.00\n0.00\n\n\nD\n0.30\n0.30\n0.40\n0.00\n\n\nE\n0.00\n0.45\n0.45\n0.10\n\n\nG\n0.00\n0.00\n0.50\n0.50\n\n\n\n\n\n\n\nMC visualization tool\nMC visual explainer"
+  },
+  {
+    "objectID": "slides/09_tue_mhall.html#markov-chains-1",
+    "href": "slides/09_tue_mhall.html#markov-chains-1",
+    "title": "Programming, problem solving, and algorithms",
+    "section": "Markov Chains",
+    "text": "Markov Chains\n\nBroadly used model of evolving systems.\n\nGoogle’s original search algorithm PageRank.\nNatural language processing (NLP).\nDNA matching.\nChemical reaction simulation.\nMany, many more…\n\nClosely related to finite state machines and Markov decision processes.\n\nAll these models exhibit the Markov property: Future evolution depends only on current state (and not on previous history).\n\n\n\n\nPageRank: Some pages are more likely to “follow” (be linked from) other pages.\n\nStart at a random page on the web. Randomly click a link on the page, and repeat forever.\nPageRank captures the probability that you’ll be on a given page at any given moment.\nYou are more likely to be at a page if it has more incoming links, especially from other popular pages.\n\nNLP: Consider the probability of the next word given a short sequence of previous words.\n\n“For dinner I …”, next word is probably “ate”.\n“I just ate the whole desert” probably has a misspelling.\nIf we consider multiple previous words, does that break Markov property?"
+  },
+  {
+    "objectID": "slides/09_tue_mhall.html#aside-adjacency-matrix-representation-of-a-graph",
+    "href": "slides/09_tue_mhall.html#aside-adjacency-matrix-representation-of-a-graph",
+    "title": "Programming, problem solving, and algorithms",
+    "section": "Aside: Adjacency Matrix Representation of a Graph",
+    "text": "Aside: Adjacency Matrix Representation of a Graph\n\n\n\n\n\n\\(G = (V,E)\\)\n\\(V = \\{ A, B, C, D, E, F \\}\\)\n\\(E = \\{ (E,C), (C,A), (C,D), (A,B), (D,B), (B,F) \\}\\)\n\n\n\n\n\n\n\n\nA\nB\nC\nD\nE\nF\n\n\n\n\nA\n0\n1\n1\n0\n0\n0\n\n\nB\n1\n0\n0\n1\n0\n1\n\n\nC\n1\n0\n0\n1\n1\n0\n\n\nD\n0\n1\n1\n0\n0\n0\n\n\nE\n0\n0\n1\n0\n0\n0\n\n\nF\n0\n1\n0\n0\n0\n0\n\n\n\n\n\n\n\nCan be used for any graph.\n\nDoes require an entire row and column for every node, so could be expensive.\nReally only need boolean value per entry, since we are only storing whether the corresponding nodes are connected or not.\nRows no longer sum to 1.0.\nLinear algebra on this matrix can yield some interesting properties of the underlying graph.\nMatrix will be symmetric if the graph is undirected."
+  },
+  {
+    "objectID": "slides/09_tue_mhall.html#building-a-song",
+    "href": "slides/09_tue_mhall.html#building-a-song",
+    "title": "Programming, problem solving, and algorithms",
+    "section": "Building a Song",
+    "text": "Building a Song\n\n\n\nRandomly choose a start note and put it in a list.\nFor the remaining 25 notes:\n\nGenerate a new note from the MC based on last note.\nPut the new note in the list.\n\nPlay the list of notes (using existing rhythm).\n\n\n\n\n\n\n\nC\nD\nE\nG\n\n\n\n\nC\n0.00\n1.00\n0.00\n0.00\n\n\nD\n0.30\n0.30\n0.40\n0.00\n\n\nE\n0.00\n0.45\n0.45\n0.10\n\n\nG\n0.00\n0.00\n0.50\n0.50"
+  },
+  {
+    "objectID": "slides/09_tue_mhall.html#demo",
+    "href": "slides/09_tue_mhall.html#demo",
+    "title": "Programming, problem solving, and algorithms",
+    "section": "Demo",
+    "text": "Demo\nOpen today’s activity. You will:\n\nBuild the MC for “Mary had a Little Lamb”\nVisualize the MC as a directed graph.\nGenerate a new song from the MC.\nCreate an audio version of the new song.\n\nLaunch Class Activity: Mary Had a Little Lamb in PrairieLearn."
+  },
+  {
+    "objectID": "slides/05_tue_plots.html#announcements",
+    "href": "slides/05_tue_plots.html#announcements",
+    "title": "Programming, problem solving, and algorithms",
+    "section": "Announcements",
+    "text": "Announcements\n\nPractice examlet 2 is available.\n\nExamlet 2 next week (Thursday Oct 15 to Monday October 19).\nLab 4 and POTW 4 due Sunday October 11, 8pm.\nProject 1 due Monday October 26, 8pm."
+  },
+  {
+    "objectID": "slides/05_tue_plots.html#the-question",
+    "href": "slides/05_tue_plots.html#the-question",
+    "title": "Programming, problem solving, and algorithms",
+    "section": "The Question",
+    "text": "The Question\nGiven a year of charts,\n\nWhat do the paths of the number ones look like?\nDo most songs debut at the top? How fast do they fall?\n\nWe can quantify these things, and analyze them, but a picture will help us see if there’s anything interesting in the data.\n\nWe are asking harder questions about our data:\n\nWorking with multiple weeks of data.\nVisualizing song trajectories.\n\nIn the process, we will practice the stuff we learned previously, and learn some new stuff."
+  },
+  {
+    "objectID": "slides/05_tue_plots.html#first-sketch-where-we-are-going",
+    "href": "slides/05_tue_plots.html#first-sketch-where-we-are-going",
+    "title": "Programming, problem solving, and algorithms",
+    "section": "First: Sketch Where We Are Going",
+    "text": "First: Sketch Where We Are Going\nDraw a loose sketch of how you might visualize the paths through the Hot 100 chart for all songs which hit #1.\n\nWhat are some reasonable axes?\nImagine what the path of one song looks like.\nHow many paths are there for all songs?\n\n\n\nx-axis is time, y-axis is rank. But #1 should be at the top on the y-axis.\nOne line per song.\nWhat happens when a song does not have a rank?"
+  },
+  {
+    "objectID": "slides/05_tue_plots.html#key-steps",
+    "href": "slides/05_tue_plots.html#key-steps",
+    "title": "Programming, problem solving, and algorithms",
+    "section": "Key Steps",
+    "text": "Key Steps\n\nAssemble the data we want to analyze.\nFind the list of Number 1 songs.\nFor each of those songs, make a list of their ranks over time.\nRearrange the data into a form suitable for plotting.\nGenerate the plot.\n\n\nLaunch Class Activity: Billboard (Visualization) in PrairieLearn.\nOpen challenge1_nb.py."
+  },
+  {
+    "objectID": "slides/05_tue_plots.html#step-3-filter-for-multiple-possible-values",
+    "href": "slides/05_tue_plots.html#step-3-filter-for-multiple-possible-values",
+    "title": "Programming, problem solving, and algorithms",
+    "section": "Step 3: Filter for Multiple Possible Values",
+    "text": "Step 3: Filter for Multiple Possible Values\nWe have a list of song titles that hit #1.\nNow we want all rows for those songs — their complete chart history."
+  },
+  {
+    "objectID": "slides/05_tue_plots.html#useful-pandas-.isin",
+    "href": "slides/05_tue_plots.html#useful-pandas-.isin",
+    "title": "Programming, problem solving, and algorithms",
+    "section": "Useful Pandas: .isin()",
+    "text": "Useful Pandas: .isin()\n.isin(list) method returns True for rows where the value appears in the list.\n\n\n\n\n\n\n\n\nWe’ve already loaded some data behind the scenes…"
+  },
+  {
+    "objectID": "slides/05_tue_plots.html#step-4-reshaping-for-plotting",
+    "href": "slides/05_tue_plots.html#step-4-reshaping-for-plotting",
+    "title": "Programming, problem solving, and algorithms",
+    "section": "Step 4: Reshaping for Plotting",
+    "text": "Step 4: Reshaping for Plotting\n\n\nOur data looks like this:\n\nOne row per song per week.\nMultiple rows for each week.\nMultiple rows for each song.\n\n\n\n\ndate\ntitle\nrank\n\n\n\n\n2025-01-04\nSong A\n1\n\n\n2025-01-04\nSong B\n15\n\n\n2025-01-11\nSong A\n3\n\n\n2025-01-11\nSong B\n1\n\n\n\n\nBut for plotting we want\n\nOne row per week (x-axis value).\nOne column per song (one line).\nRank is no longer a column.\n\n\n\n\ndate\nSong A\nSong B\n\n\n\n\n2025-01-04\n1\n15\n\n\n2025-01-11\n3\n1\n\n\n\n\n\nPivoting is a very common operation on tabular data.\n\nThe unique entries in one input column (or perhaps a combination of input columns) become the rows of the output.\nThe unique entries in another input column (or perhaps a combination of input columns) become the columns of the output.\nSome aggregation of the entries in yet another column (or perhaps a combination of input columns) for the matching rows become the entries of the output.\nThis case is a particularly simple pivot because each entry in the output table corresponds to a single row of the input table.\n\nThis part of the code is magic Pandas for me."
+  },
+  {
+    "objectID": "slides/05_tue_plots.html#useful-pandas",
+    "href": "slides/05_tue_plots.html#useful-pandas",
+    "title": "Programming, problem solving, and algorithms",
+    "section": "Useful Pandas",
+    "text": "Useful Pandas\n\ngroupby() method organizes rows into groups. In this case, one group per (date, title) pair.\n\nResult is a Series with a multi-level index (date, title).\nEach group has exactly one row, so sum() method just extracts that row’s value.\n\nunstack() method takes the inner index level (title) and makes it into columns in a DataFrame.\n\nNow each column is a song, each row is a date!"
+  },
+  {
+    "objectID": "slides/05_tue_plots.html#try-it-yourself",
+    "href": "slides/05_tue_plots.html#try-it-yourself",
+    "title": "Programming, problem solving, and algorithms",
+    "section": "Try It Yourself",
+    "text": "Try It Yourself\n\nLaunch Class Activity: Billboard (Visualization) in PrairieLearn.\nOpen STUDENT_viz_nb.py and work through “Part 1: Visualizing Chart Trajectories”.\n\nBasically the same steps as above, but gives a better idea of what kind of code we would expect you to be able to read vs write from scratch."
+  },
+  {
+    "objectID": "slides/05_tue_plots.html#visualization-discussion",
+    "href": "slides/05_tue_plots.html#visualization-discussion",
+    "title": "Programming, problem solving, and algorithms",
+    "section": "Visualization Discussion",
+    "text": "Visualization Discussion\n\nWhat patterns do you see in the #1 songs?\nDo most songs debut at the top?\nHow quickly do they typically fall?\nAny songs with unusual trajectories?"
+  },
+  {
+    "objectID": "slides/05_tue_plots.html#the-question-1",
+    "href": "slides/05_tue_plots.html#the-question-1",
+    "title": "Programming, problem solving, and algorithms",
+    "section": "The Question",
+    "text": "The Question\nDoes a strong debut mean a song will stick around longer?\nOr do slow climbers have more staying power?\nLet’s investigate with a scatter plot!"
+  },
+  {
+    "objectID": "slides/05_tue_plots.html#key-steps-1",
+    "href": "slides/05_tue_plots.html#key-steps-1",
+    "title": "Programming, problem solving, and algorithms",
+    "section": "Key Steps",
+    "text": "Key Steps\n\nAssemble the data we want to analyze.\nFind the debut position of each song.\nFind the total number of weeks each song stayed on the chart.\nRearrange the data into a form suitable for plotting.\nGenerate the plot.\n\n\nLaunch Class Activity: Billboard (Visualization) in PrairieLearn.\nOpen challenge2_nb.py."
+  },
+  {
+    "objectID": "slides/05_tue_plots.html#useful-pandas-1",
+    "href": "slides/05_tue_plots.html#useful-pandas-1",
+    "title": "Programming, problem solving, and algorithms",
+    "section": "Useful Pandas",
+    "text": "Useful Pandas\n\nrename() method allows you to rename columns.\ntoframe() method can convert a Series into a DataFrame.\npd.merge() function can combine the data in two tables.\n\n\n\nOften we don’t need to worry about Series vs DataFrame. Pandas is surprisingly forgiving."
+  },
+  {
+    "objectID": "slides/05_tue_plots.html#visualization-discussion-1",
+    "href": "slides/05_tue_plots.html#visualization-discussion-1",
+    "title": "Programming, problem solving, and algorithms",
+    "section": "Visualization Discussion",
+    "text": "Visualization Discussion\n\nIs there a correlation between debut position and staying power?\nAny outliers — songs that debuted low but stayed forever?\nOr songs that debuted at #1 but disappeared quickly?\n\nPractice for yourself:\n\nLaunch Class Activity: Billboard (Visualization) in PrairieLearn.\nOpen STUDENT_viz_nb.py and work through “Part 2: Staying Power”.\n\nBasically the same steps as above, but gives a better idea of what kind of code we would expect you to be able to read vs write from scratch."
+  },
+  {
+    "objectID": "slides/05_tue_plots.html#summary",
+    "href": "slides/05_tue_plots.html#summary",
+    "title": "Programming, problem solving, and algorithms",
+    "section": "Summary",
+    "text": "Summary\n\n\n\nConcept\nCode\n\n\n\n\nFilter by condition\ndf[df['rank'] == 1]\n\n\nGet unique values\ndf['title'].unique()\n\n\nFilter by list\ndf[df['title'].isin(list)]\n\n\nReshape for plotting\n.groupby([...]).unstack()\n\n\nCombining tables\npd.merge()"
+  },
+  {
+    "objectID": "slides/05_tue_plots.html#resources",
+    "href": "slides/05_tue_plots.html#resources",
+    "title": "Programming, problem solving, and algorithms",
+    "section": "Resources",
+    "text": "Resources\nhttps://pymotw.com/2/datetime/\nhttps://www.dataschool.io/best-python-pandas-resources/\nhttps://pandas.pydata.org/Pandas_Cheat_Sheet.pdf\nhttps://queirozf.com/entries/pandas-dataframe-plot-examples-with-matplotlib-pyplot"
   },
   {
     "objectID": "slides/02_thu_representation.html#announcements",
@@ -3852,284 +4111,109 @@
     "text": "Practice\nWhat colour is this 24-bit number?\n\n0110 0111 0100 1110 1010 0111\n\n\n\n\n\nFirst: convert to hex using digits 0123456789abcdef\n\n\nWalk through conversion on board: - First 8 bits (0110 0111) = Red channel - Next 8 bits (0100 1110) = Green channel - Last 8 bits (1010 0111) = Blue channel - Convert each 4-bit group to hex digit - Result: #674ea7"
   },
   {
-    "objectID": "slides/05_tue_plots.html#announcements",
-    "href": "slides/05_tue_plots.html#announcements",
+    "objectID": "slides/13_tue_socnet.html#announcements",
+    "href": "slides/13_tue_socnet.html#announcements",
     "title": "Programming, problem solving, and algorithms",
     "section": "Announcements",
-    "text": "Announcements\n\nPractice examlet 2 is available.\n\nExamlet 2 next week (Thursday Oct 15 to Monday October 19).\nLab 4 and POTW 4 due Sunday October 11, 8pm.\nProject 1 due Monday October 26, 8pm."
+    "text": "Announcements\n\nProject 3 (Campus Walks) due Monday December 7. Six days left!\nThis week: No labs, no POTW.\n\nMost lab sections still staffed as office hours. See Piazza.\n\nExamlet 5 window is Thursday December 3 to Monday December 7 (after last lecture).\nFeeling overwhelmed? You are not alone!\n\nVisit student health services’ mental health resources."
   },
   {
-    "objectID": "slides/05_tue_plots.html#the-question",
-    "href": "slides/05_tue_plots.html#the-question",
+    "objectID": "slides/13_tue_socnet.html#where-are-we",
+    "href": "slides/13_tue_socnet.html#where-are-we",
     "title": "Programming, problem solving, and algorithms",
-    "section": "The Question",
-    "text": "The Question\nGiven a year of charts,\n\nWhat do the paths of the number ones look like?\nDo most songs debut at the top? How fast do they fall?\n\nWe can quantify these things, and analyze them, but a picture will help us see if there’s anything interesting in the data.\n\nWe are asking harder questions about our data:\n\nWorking with multiple weeks of data.\nVisualizing song trajectories.\n\nIn the process, we will practice the stuff we learned previously, and learn some new stuff."
+    "section": "Where are we?",
+    "text": "Where are we?\n\nLast class:\n\nUse natural language processing (NLP) tool spaCy.\nBreak text string into tokens.\nPre-process tokens to remove elements / features which are less relevant to understanding the text.\n\nToday:\n\nAdd part of speech (POS) labels to tokens\nAdd named entity recognition (NER) labels to tokens.\nUse NER and textual proximity to hypothesize the character’s social network.\n\n\n\n\nIf necessary, go back and finish the pre-processing demo from last class.\nWe distinguished rule-based and statistical model-based (learned) processing steps in the previous class.\n\nThe POS, dependency and NER processors we discuss today are all learned.\nWe will construct a social network based on a simple rule (and it will produce terrible results)."
   },
   {
-    "objectID": "slides/05_tue_plots.html#first-sketch-where-we-are-going",
-    "href": "slides/05_tue_plots.html#first-sketch-where-we-are-going",
+    "objectID": "slides/13_tue_socnet.html#parts-of-speech",
+    "href": "slides/13_tue_socnet.html#parts-of-speech",
     "title": "Programming, problem solving, and algorithms",
-    "section": "First: Sketch Where We Are Going",
-    "text": "First: Sketch Where We Are Going\nDraw a loose sketch of how you might visualize the paths through the Hot 100 chart for all songs which hit #1.\n\nWhat are some reasonable axes?\nImagine what the path of one song looks like.\nHow many paths are there for all songs?\n\n\n\nx-axis is time, y-axis is rank. But #1 should be at the top on the y-axis.\nOne line per song.\nWhat happens when a song does not have a rank?"
+    "section": "Parts of Speech",
+    "text": "Parts of Speech\n\nWe can divide the parts of speech into two classes:\n\nOpen class: new words are frequently added: nouns, verbs, adjectives, adverbs.\nClosed class: drawn from a fixed and finite set: prepositions, determiners, articles, conjunctions, pronouns, interjections.\n\nNouns further subdivide into\n\nProper: Ian, Vancouver, The University of British Columbia, Earth Sciences Building, Pacific Ocean, …\nCommon: professor, city, university, skyscraper, ocean, …\n\n\n\n\nWe’re restricting ourselves to English parts of speech at this point, although other languages have similar structures.\nThere are many more ways of categorizing the parts of speech and even the subset of nouns\n\nOur goal is to build the social network, so we are focusing on those divisions which will get us through POS and NER as quickly as possible."
   },
   {
-    "objectID": "slides/05_tue_plots.html#key-steps",
-    "href": "slides/05_tue_plots.html#key-steps",
+    "objectID": "slides/13_tue_socnet.html#spacy-pos-two-levels",
+    "href": "slides/13_tue_socnet.html#spacy-pos-two-levels",
     "title": "Programming, problem solving, and algorithms",
-    "section": "Key Steps",
-    "text": "Key Steps\n\nAssemble the data we want to analyze.\nFind the list of Number 1 songs.\nFor each of those songs, make a list of their ranks over time.\nRearrange the data into a form suitable for plotting.\nGenerate the plot.\n\n\nLaunch Class Activity: Billboard (Visualization) in PrairieLearn.\nOpen challenge1_nb.py."
+    "section": "spaCy POS: Two Levels",
+    "text": "spaCy POS: Two Levels\nWith spaCy POS tagging we get two levels of detail for every token:\n\n\n\nAttribute\nGrain\nExample values\n\n\n\n\ntoken.pos_\nCoarse (universal dependencies)\nNOUN, VERB, PROPN, ADJ, ADP\n\n\ntoken.tag_\nFine (Penn Treebank)\nNN, VBD, NNP, JJ, IN\n\n\n\n\n\nPOS coarse grained labeling for the sentence “Emma lost no time.” is:\n[('Emma', 'PROPN'), ('lost', 'VERB'),\n ('no',   'DET'),   ('time', 'NOUN'), ('.', 'PUNCT')]\n\nPROPN: proper nouns might be named entities (or parts thereof).\n\n\n\nWhy are there underscores in the attributes pos_ and tag_? Because spaCy hashes everything, so the attributes called pos and tag will show hash values (integers) which are not very human readable.\nA treebank is a text corpus in which the text elements have been annotated with syntactic and/or semantic structure. Used as training data for ML labeling models.\n\nThe Penn Treebank is a particular treebank which annotates phrase structure using 36 different tags to give more detailed information than basic POS annotation."
   },
   {
-    "objectID": "slides/05_tue_plots.html#step-3-filter-for-multiple-possible-values",
-    "href": "slides/05_tue_plots.html#step-3-filter-for-multiple-possible-values",
+    "objectID": "slides/13_tue_socnet.html#pos-tagging-is-hard",
+    "href": "slides/13_tue_socnet.html#pos-tagging-is-hard",
     "title": "Programming, problem solving, and algorithms",
-    "section": "Step 3: Filter for Multiple Possible Values",
-    "text": "Step 3: Filter for Multiple Possible Values\nWe have a list of song titles that hit #1.\nNow we want all rows for those songs — their complete chart history."
+    "section": "POS Tagging is Hard",
+    "text": "POS Tagging is Hard\nThe word “curling” can be three different things depending on context:\n\n“Plug in the curling iron”: adjective (ADJ)\n“My grandfather went to curling”: noun (NOUN)\n“The ivy is curling around the tree”: verb (VERB)\n\nWhat about “I want to learn curling”?\n\n\nPOS is easy: It must be a noun. Not clear which version of the noun though.\nWe do not need to understand the semantics (the meaning of the words) to extract the coarse level POS."
   },
   {
-    "objectID": "slides/05_tue_plots.html#useful-pandas-.isin",
-    "href": "slides/05_tue_plots.html#useful-pandas-.isin",
+    "objectID": "slides/13_tue_socnet.html#pos-to-syntactic-dependency",
+    "href": "slides/13_tue_socnet.html#pos-to-syntactic-dependency",
     "title": "Programming, problem solving, and algorithms",
-    "section": "Useful Pandas: .isin()",
-    "text": "Useful Pandas: .isin()\n.isin(list) method returns True for rows where the value appears in the list.\n\n\n\n\n\n\n\n\nWe’ve already loaded some data behind the scenes…"
+    "section": "POS to Syntactic Dependency",
+    "text": "POS to Syntactic Dependency\nGiven POS, we can then use spaCy’s Dependency Parsing to construct a parse tree for sentences.\n\nIdentifies the (syntactic) relationship between the words.\n\n\n\n\nWe won’t pursue this processing step further, but notice that it produces a directed graph."
   },
   {
-    "objectID": "slides/05_tue_plots.html#step-4-reshaping-for-plotting",
-    "href": "slides/05_tue_plots.html#step-4-reshaping-for-plotting",
+    "objectID": "slides/13_tue_socnet.html#from-pos-to-named-entities",
+    "href": "slides/13_tue_socnet.html#from-pos-to-named-entities",
     "title": "Programming, problem solving, and algorithms",
-    "section": "Step 4: Reshaping for Plotting",
-    "text": "Step 4: Reshaping for Plotting\n\n\nOur data looks like this:\n\nOne row per song per week.\nMultiple rows for each week.\nMultiple rows for each song.\n\n\n\n\ndate\ntitle\nrank\n\n\n\n\n2025-01-04\nSong A\n1\n\n\n2025-01-04\nSong B\n15\n\n\n2025-01-11\nSong A\n3\n\n\n2025-01-11\nSong B\n1\n\n\n\n\nBut for plotting we want\n\nOne row per week (x-axis value).\nOne column per song (one line).\nRank is no longer a column.\n\n\n\n\ndate\nSong A\nSong B\n\n\n\n\n2025-01-04\n1\n15\n\n\n2025-01-11\n3\n1\n\n\n\n\n\nPivoting is a very common operation on tabular data.\n\nThe unique entries in one input column (or perhaps a combination of input columns) become the rows of the output.\nThe unique entries in another input column (or perhaps a combination of input columns) become the columns of the output.\nSome aggregation of the entries in yet another column (or perhaps a combination of input columns) for the matching rows become the entries of the output.\nThis case is a particularly simple pivot because each entry in the output table corresponds to a single row of the input table.\n\nThis part of the code is magic Pandas for me."
+    "section": "From POS to Named Entities",
+    "text": "From POS to Named Entities\n\nPOS tagging labels every token individually.\nNamed entities are often multi-word spans: “Mr. Knightley”, “Hartfield”, “Emma Woodhouse”\n\n\n\nNER in spaCy goes beyond POS in two ways:\n\nTokens are grouped into spans which refer to a single entity.\nEntities are assigned a category.\n\n\n\n\n\n\n\n\n\n\nWe saw that POS identifies proper nouns, but it does so for each token individually."
   },
   {
-    "objectID": "slides/05_tue_plots.html#useful-pandas",
-    "href": "slides/05_tue_plots.html#useful-pandas",
+    "objectID": "slides/13_tue_socnet.html#practice-ner",
+    "href": "slides/13_tue_socnet.html#practice-ner",
     "title": "Programming, problem solving, and algorithms",
-    "section": "Useful Pandas",
-    "text": "Useful Pandas\n\ngroupby() method organizes rows into groups. In this case, one group per (date, title) pair.\n\nResult is a Series with a multi-level index (date, title).\nEach group has exactly one row, so sum() method just extracts that row’s value.\n\nunstack() method takes the inner index level (title) and makes it into columns in a DataFrame.\n\nNow each column is a song, each row is a date!"
+    "section": "Practice NER",
+    "text": "Practice NER\n\nUnderline all of the proper nouns (named entities) in this text:\n\nHarriet Smith’s intimacy at Hartfield was soon a settled thing. Quick and decided in her ways, Emma lost no time in inviting, encouraging, and telling her to come very often; and as their acquaintance increased, so did their satisfaction in each other. As a walking companion, Emma had very early foreseen how useful she might find her. In that respect Mrs. Weston’s loss had been important. Her father never went beyond the shrubbery, where two divisions of the ground sufficed him for his long walk, or his short, as the year varied; and since Mrs. Weston’s marriage her exercise had been too much confined. She had ventured once alone to Randalls, but it was not pleasant; and a Harriet Smith, therefore, one whom she could summon at any time to a walk, would be a valuable addition to her privileges. But in every respect, as she saw more of her, she approved her, and was confirmed in all her kind designs.\nTypical categories of entities are PERSON, LOCATION, ORGANIZATION. Think about how you might discover each of the entities using a program."
   },
   {
-    "objectID": "slides/05_tue_plots.html#try-it-yourself",
-    "href": "slides/05_tue_plots.html#try-it-yourself",
+    "objectID": "slides/13_tue_socnet.html#aside-labelling-multi-token-entities-iob-encoding",
+    "href": "slides/13_tue_socnet.html#aside-labelling-multi-token-entities-iob-encoding",
     "title": "Programming, problem solving, and algorithms",
-    "section": "Try It Yourself",
-    "text": "Try It Yourself\n\nLaunch Class Activity: Billboard (Visualization) in PrairieLearn.\nOpen STUDENT_viz_nb.py and work through “Part 1: Visualizing Chart Trajectories”.\n\nBasically the same steps as above, but gives a better idea of what kind of code we would expect you to be able to read vs write from scratch."
+    "section": "Aside: Labelling Multi-Token Entities: IOB Encoding",
+    "text": "Aside: Labelling Multi-Token Entities: IOB Encoding\nIn spaCy, NER marks which tokens belong to an entity using IOB tags:\n\n\n\nTag\nMeaning\nExample\n\n\n\n\nB\nBeginning of an entity\n('Harriet', 'B', 'PERSON')\n\n\nI\nInside (continuing) an entity\n('Smith', 'I', 'PERSON')\n\n\nO\nOutside — not part of any entity\n('was', 'O', '')\n\n\n\n\n\nSo “Harriet Smith was late” becomes:\n[('Harriet', 'B', 'PERSON'), ('Smith', 'I', 'PERSON'),\n ('was',     'O', ''),       ('late',  'O', '')]"
   },
   {
-    "objectID": "slides/05_tue_plots.html#visualization-discussion",
-    "href": "slides/05_tue_plots.html#visualization-discussion",
+    "objectID": "slides/13_tue_socnet.html#ner-with-spacy",
+    "href": "slides/13_tue_socnet.html#ner-with-spacy",
     "title": "Programming, problem solving, and algorithms",
-    "section": "Visualization Discussion",
-    "text": "Visualization Discussion\n\nWhat patterns do you see in the #1 songs?\nDo most songs debut at the top?\nHow quickly do they typically fall?\nAny songs with unusual trajectories?"
+    "section": "NER with spaCy",
+    "text": "NER with spaCy\nLaunch Class Activity: Extracting Social Networks in PrairieLearn.\nThe marimo notebook ner_nb.py contains code to:\n\nPerform POS and NER on some example texts.\nVisualize some features of the results.\n\nAfter reading through and running the code, see if you can answer the “NER Comprehension Questions” quiz in PL."
   },
   {
-    "objectID": "slides/05_tue_plots.html#the-question-1",
-    "href": "slides/05_tue_plots.html#the-question-1",
+    "objectID": "slides/13_tue_socnet.html#inferring-a-social-network",
+    "href": "slides/13_tue_socnet.html#inferring-a-social-network",
     "title": "Programming, problem solving, and algorithms",
-    "section": "The Question",
-    "text": "The Question\nDoes a strong debut mean a song will stick around longer?\nOr do slow climbers have more staying power?\nLet’s investigate with a scatter plot!"
+    "section": "Inferring a Social Network?",
+    "text": "Inferring a Social Network?\nGiven a list of tokens corresponding to characters in the text:\n\nHow might we infer the social connections between them?\nHow might we represent those social connections?\n\n\n\nTextual proximity is an obvious answer, but also conversations, spatial proximity, family ties, collocation in quotes, etc.\nGraphs. Vertices are characters. Edges?"
   },
   {
-    "objectID": "slides/05_tue_plots.html#key-steps-1",
-    "href": "slides/05_tue_plots.html#key-steps-1",
+    "objectID": "slides/13_tue_socnet.html#example-text",
+    "href": "slides/13_tue_socnet.html#example-text",
     "title": "Programming, problem solving, and algorithms",
-    "section": "Key Steps",
-    "text": "Key Steps\n\nAssemble the data we want to analyze.\nFind the debut position of each song.\nFind the total number of weeks each song stayed on the chart.\nRearrange the data into a form suitable for plotting.\nGenerate the plot.\n\n\nLaunch Class Activity: Billboard (Visualization) in PrairieLearn.\nOpen challenge2_nb.py."
+    "section": "Example Text",
+    "text": "Example Text\n\"I'm glad,\" said Anne quickly. \"I couldn't really feel proud of keeping head of little boys and girls of just nine or ten. I got up yesterday spelling 'ebullition.' Josie Pye was head and, mind you, she peeped in her book. Mr. Phillips didn't see her—he was looking at Prissy Andrews—but I did. I just swept her a look of freezing scorn and she got as red as a beet and spelled it wrong after all.\"\n\nWhat names appear?\nWhat pairs should be tallied?\n\n\n\nWe’ll use AS (Anne Shirley, her birth name), JP, TP (Teddy Phillips), PA to save space when we’re sketching our solution here.\n\nConnecting the full names for Anne and Mr. Phillips to the NERs mentioned in this paragraph would be a non-trivial algorithmic exercise in itself.\n\nThe true social connections between these characters cannot be extracted syntactically (eg: without knowing the meaning of the words), and even semantic extraction would be challenging based only on this paragraph."
   },
   {
-    "objectID": "slides/05_tue_plots.html#useful-pandas-1",
-    "href": "slides/05_tue_plots.html#useful-pandas-1",
+    "objectID": "slides/13_tue_socnet.html#graph-edges",
+    "href": "slides/13_tue_socnet.html#graph-edges",
     "title": "Programming, problem solving, and algorithms",
-    "section": "Useful Pandas",
-    "text": "Useful Pandas\n\nrename() method allows you to rename columns.\ntoframe() method can convert a Series into a DataFrame.\npd.merge() function can combine the data in two tables.\n\n\n\nOften we don’t need to worry about Series vs DataFrame. Pandas is surprisingly forgiving."
+    "section": "Graph Edges",
+    "text": "Graph Edges\nA simple (albeit unrealistic) rule: Characters whose names occur in the same paragraph are related.\nHow should we extract this information?\n\nFor each pair of characters, look through all paragraphs?\nFor each character, make a list of paragraphs. Then for each pair of characters, look for common paragraphs?\nFor each paragraph, make a list of characters. Then count all pairs?\n\n\n\nHow is this rule unrealistic? Overcount because characters may appear without connection (eg: TP and AS in above paragraph). Undercount because characters in a conversation would not be included (separate paragraphs for each quote).\n\nBut we will use this rule because it is easy to implement as a demo…\n\nWhat is the complexity of each choice?\n\nLet \\(n\\) be the number of characters and \\(p\\) the number of paragraphs.\n\\(O(n^2 p)\\).\n\\(O(np + n^2 p^2)\\)? But the list of paragraphs for most characters will be very short, and we can find intersection using sets in \\(O(p)\\). So technically \\(O(np + n^2 p)\\) but in practical terms \\(O(np + n^2)\\)\n\\(O(p n^2)\\), but again the number of characters in a given paragraph will typically be \\(O(1)\\) so closer to \\(O(p)\\)."
   },
   {
-    "objectID": "slides/05_tue_plots.html#visualization-discussion-1",
-    "href": "slides/05_tue_plots.html#visualization-discussion-1",
+    "objectID": "slides/13_tue_socnet.html#aside-enumerating-all-pairs",
+    "href": "slides/13_tue_socnet.html#aside-enumerating-all-pairs",
     "title": "Programming, problem solving, and algorithms",
-    "section": "Visualization Discussion",
-    "text": "Visualization Discussion\n\nIs there a correlation between debut position and staying power?\nAny outliers — songs that debuted low but stayed forever?\nOr songs that debuted at #1 but disappeared quickly?\n\nPractice for yourself:\n\nLaunch Class Activity: Billboard (Visualization) in PrairieLearn.\nOpen STUDENT_viz_nb.py and work through “Part 2: Staying Power”.\n\nBasically the same steps as above, but gives a better idea of what kind of code we would expect you to be able to read vs write from scratch."
+    "section": "Aside: Enumerating All Pairs",
+    "text": "Aside: Enumerating All Pairs\nGiven a list [1, 2, 3, 4], how do we create a list of all(?) pairs of elements in that list?\n\n\n\n\n\n\nAlternatively, use functions from Python’s itertools module:\n\n\n\n\n\n\n\n\nWe don’t actually want all pairs. We want all pairs without self-pairs and where order doesn’t matter.\n\nThe last is a little tricky to implement, so instead we choose a fixed ordering (in this case, first element must be smaller than second) to avoid repeats.\n\nSee also combinations_with_replacement, permutations, product, and many other interesting ways of combining iterators."
   },
   {
-    "objectID": "slides/05_tue_plots.html#summary",
-    "href": "slides/05_tue_plots.html#summary",
+    "objectID": "slides/13_tue_socnet.html#building-a-social-network-for-a-text",
+    "href": "slides/13_tue_socnet.html#building-a-social-network-for-a-text",
     "title": "Programming, problem solving, and algorithms",
-    "section": "Summary",
-    "text": "Summary\n\n\n\nConcept\nCode\n\n\n\n\nFilter by condition\ndf[df['rank'] == 1]\n\n\nGet unique values\ndf['title'].unique()\n\n\nFilter by list\ndf[df['title'].isin(list)]\n\n\nReshape for plotting\n.groupby([...]).unstack()\n\n\nCombining tables\npd.merge()"
-  },
-  {
-    "objectID": "slides/05_tue_plots.html#resources",
-    "href": "slides/05_tue_plots.html#resources",
-    "title": "Programming, problem solving, and algorithms",
-    "section": "Resources",
-    "text": "Resources\nhttps://pymotw.com/2/datetime/\nhttps://www.dataschool.io/best-python-pandas-resources/\nhttps://pandas.pydata.org/Pandas_Cheat_Sheet.pdf\nhttps://queirozf.com/entries/pandas-dataframe-plot-examples-with-matplotlib-pyplot"
-  },
-  {
-    "objectID": "slides/09_tue_mhall.html#announcements",
-    "href": "slides/09_tue_mhall.html#announcements",
-    "title": "Programming, problem solving, and algorithms",
-    "section": "Announcements",
-    "text": "Announcements\n\nPractice Examlet 4 is available.\nLab 8 (memoization) and POTW 8 (mostly Sudoku validity) due Sunday.\nProject 2 (Game of Life) released, due Monday November 16.\n\nTime to get started!\n\nFeeling overwhelmed? You are not alone!\n\nVisit student health services’ mental health resources."
-  },
-  {
-    "objectID": "slides/09_tue_mhall.html#todays-destination-markov-chains-mcs",
-    "href": "slides/09_tue_mhall.html#todays-destination-markov-chains-mcs",
-    "title": "Programming, problem solving, and algorithms",
-    "section": "Today’s Destination: Markov Chains (MCs)",
-    "text": "Today’s Destination: Markov Chains (MCs)\n\n\n\nLast class we discussed graphs as a new data type.\n\nEntities were represented by nodes.\nThe relationship between the entities was represented by edges between nodes.\n\nMarkov chains (or Markov processes) are a model for systems which evolve probabilistically.\nMCs can be represented as a graph\n\nThe nodes are the current state of the system.\nThe edges capture the probabilistic evolution to the next state.\n\n\n\n\n\nAndrey Markov\n\n\n\n\nMCs are a big deal in the modeling world, and there are entire courses devoted to studying them.\nParticularly relevant in AI, NLP and LLMs.\nWe are going to end up with an MC model, a representation of that MC which doesn’t look like a graph, and finally a graph representation.\nThen we will look at code to construct the latter two."
-  },
-  {
-    "objectID": "slides/09_tue_mhall.html#following-ada",
-    "href": "slides/09_tue_mhall.html#following-ada",
-    "title": "Programming, problem solving, and algorithms",
-    "section": "Following Ada",
-    "text": "Following Ada\n\n\n\n\nAda Lovelace\n\n\nSupposing, for instance, that the fundamental relations of pitched sounds in the science of harmony and of musical composition were susceptible of such expression and adaptations,\nthe engine might compose elaborate and scientific pieces of music of any degree of complexity or extent.\n(Ada Lovelace – 1842)\n\n\n\nAI generated music (and other creative products) is hot in the news today, but the idea has a surprisingly long history.\nWidely credited as being the first computer programmer.\nWorked with Charles Babbage, who proposed the first general purpose (albeit mechanical) computer, the “analytical engine”.\nLady Lovelace recognized that it could be used for purposes other than just calculating standard mathematical formulas.\n\nThat its numbers could encode other information!"
-  },
-  {
-    "objectID": "slides/09_tue_mhall.html#prelude",
-    "href": "slides/09_tue_mhall.html#prelude",
-    "title": "Programming, problem solving, and algorithms",
-    "section": "Prelude",
-    "text": "Prelude\n\n\n\n\n\nIt is not music – there is no sound.\nIt is a human readable representation of music.\n\nA trained person (or computer) could convert it into sound.\nExcellent example of a legacy representation which has all sorts of weird quirks.\n\nHow might we create a new piece of music using this piece as a guide?"
-  },
-  {
-    "objectID": "slides/09_tue_mhall.html#note-probabilities",
-    "href": "slides/09_tue_mhall.html#note-probabilities",
-    "title": "Programming, problem solving, and algorithms",
-    "section": "Note Probabilities",
-    "text": "Note Probabilities\n\n\n\n\n\n\n\n\n\nNote\nCount\nProb\n\n\n\n\nC\n3\n0.12\n\n\nD\n10\n0.38\n\n\nE\n11\n0.42\n\n\nG\n2\n0.08\n\n\ntotal\n26\n1.00\n\n\n\n\n\n\nWe’ll keep the same rhythm (note lengths) and just replace the pitch of the notes.\nWe could choose notes randomly according to how often they appear in the piece.\n\nHow do we get from counts to probabilities?\n\nBut there are patterns that would not capture.\n\nC always appears at the end of a E-D-C downward sequence.\nE is almost always followed by another E.\nD is often followed by another D but not as often as the E pattern."
-  },
-  {
-    "objectID": "slides/09_tue_mhall.html#note-transition-probabilities",
-    "href": "slides/09_tue_mhall.html#note-transition-probabilities",
-    "title": "Programming, problem solving, and algorithms",
-    "section": "Note Transition Probabilities",
-    "text": "Note Transition Probabilities\n\n\n\n\n\n\n\n\n\n\n\n\nC\nD\nE\nG\n\n\n\n\nC\n0\n2\n0\n0\n\n\nD\n3\n3\n4\n0\n\n\nE\n0\n5\n5\n1\n\n\nG\n0\n0\n1\n1\n\n\n\n\n\n\n\n\n\n\nC\nD\nE\nG\n\n\n\n\nC\n0.00\n1.00\n0.00\n0.00\n\n\nD\n0.30\n0.30\n0.40\n0.00\n\n\nE\n0.00\n0.45\n0.45\n0.10\n\n\nG\n0.00\n0.00\n0.50\n0.50\n\n\n\n\n\n\n\nStill keeping the same rhythm.\nFrom row to column.\nHow do we get from counts to probabilities?\n\nNote that each row sums to 1.0.\n\nNow we capture short (two note) patterns:\n\nC is always followed by D.\nE is usually followed by D or E, but occasionally G.\nD might be anything other than G."
-  },
-  {
-    "objectID": "slides/09_tue_mhall.html#visualizing-the-markov-chain",
-    "href": "slides/09_tue_mhall.html#visualizing-the-markov-chain",
-    "title": "Programming, problem solving, and algorithms",
-    "section": "Visualizing the Markov Chain",
-    "text": "Visualizing the Markov Chain\n\n\n\nTransition table / matrix is a representation of an MC model.\nAlternative representation using directed graph:\n\nEach node is a state of the model.\nEach directed edge is labelled with the probability of the corresponding transition.\n\n\n\n\n\n\n\nC\nD\nE\nG\n\n\n\n\nC\n0.00\n1.00\n0.00\n0.00\n\n\nD\n0.30\n0.30\n0.40\n0.00\n\n\nE\n0.00\n0.45\n0.45\n0.10\n\n\nG\n0.00\n0.00\n0.50\n0.50\n\n\n\n\n\n\n\nMC visualization tool\nMC visual explainer"
-  },
-  {
-    "objectID": "slides/09_tue_mhall.html#markov-chains-1",
-    "href": "slides/09_tue_mhall.html#markov-chains-1",
-    "title": "Programming, problem solving, and algorithms",
-    "section": "Markov Chains",
-    "text": "Markov Chains\n\nBroadly used model of evolving systems.\n\nGoogle’s original search algorithm PageRank.\nNatural language processing (NLP).\nDNA matching.\nChemical reaction simulation.\nMany, many more…\n\nClosely related to finite state machines and Markov decision processes.\n\nAll these models exhibit the Markov property: Future evolution depends only on current state (and not on previous history).\n\n\n\n\nPageRank: Some pages are more likely to “follow” (be linked from) other pages.\n\nStart at a random page on the web. Randomly click a link on the page, and repeat forever.\nPageRank captures the probability that you’ll be on a given page at any given moment.\nYou are more likely to be at a page if it has more incoming links, especially from other popular pages.\n\nNLP: Consider the probability of the next word given a short sequence of previous words.\n\n“For dinner I …”, next word is probably “ate”.\n“I just ate the whole desert” probably has a misspelling.\nIf we consider multiple previous words, does that break Markov property?"
-  },
-  {
-    "objectID": "slides/09_tue_mhall.html#aside-adjacency-matrix-representation-of-a-graph",
-    "href": "slides/09_tue_mhall.html#aside-adjacency-matrix-representation-of-a-graph",
-    "title": "Programming, problem solving, and algorithms",
-    "section": "Aside: Adjacency Matrix Representation of a Graph",
-    "text": "Aside: Adjacency Matrix Representation of a Graph\n\n\n\n\n\n\\(G = (V,E)\\)\n\\(V = \\{ A, B, C, D, E, F \\}\\)\n\\(E = \\{ (E,C), (C,A), (C,D), (A,B), (D,B), (B,F) \\}\\)\n\n\n\n\n\n\n\n\nA\nB\nC\nD\nE\nF\n\n\n\n\nA\n0\n1\n1\n0\n0\n0\n\n\nB\n1\n0\n0\n1\n0\n1\n\n\nC\n1\n0\n0\n1\n1\n0\n\n\nD\n0\n1\n1\n0\n0\n0\n\n\nE\n0\n0\n1\n0\n0\n0\n\n\nF\n0\n1\n0\n0\n0\n0\n\n\n\n\n\n\n\nCan be used for any graph.\n\nDoes require an entire row and column for every node, so could be expensive.\nReally only need boolean value per entry, since we are only storing whether the corresponding nodes are connected or not.\nRows no longer sum to 1.0.\nLinear algebra on this matrix can yield some interesting properties of the underlying graph.\nMatrix will be symmetric if the graph is undirected."
-  },
-  {
-    "objectID": "slides/09_tue_mhall.html#building-a-song",
-    "href": "slides/09_tue_mhall.html#building-a-song",
-    "title": "Programming, problem solving, and algorithms",
-    "section": "Building a Song",
-    "text": "Building a Song\n\n\n\nRandomly choose a start note and put it in a list.\nFor the remaining 25 notes:\n\nGenerate a new note from the MC based on last note.\nPut the new note in the list.\n\nPlay the list of notes (using existing rhythm).\n\n\n\n\n\n\n\nC\nD\nE\nG\n\n\n\n\nC\n0.00\n1.00\n0.00\n0.00\n\n\nD\n0.30\n0.30\n0.40\n0.00\n\n\nE\n0.00\n0.45\n0.45\n0.10\n\n\nG\n0.00\n0.00\n0.50\n0.50"
-  },
-  {
-    "objectID": "slides/09_tue_mhall.html#demo",
-    "href": "slides/09_tue_mhall.html#demo",
-    "title": "Programming, problem solving, and algorithms",
-    "section": "Demo",
-    "text": "Demo\nOpen today’s activity. You will:\n\nBuild the MC for “Mary had a Little Lamb”\nVisualize the MC as a directed graph.\nGenerate a new song from the MC.\nCreate an audio version of the new song.\n\nLaunch Class Activity: Mary Had a Little Lamb in PrairieLearn."
-  },
-  {
-    "objectID": "slides/08_thu_graphs.html#announcements",
-    "href": "slides/08_thu_graphs.html#announcements",
-    "title": "Programming, problem solving, and algorithms",
-    "section": "Announcements",
-    "text": "Announcements\n\nExamlet 3 today through Monday.\nLab 7 (in-place list manipulation) and POTW 7 (numpy arrays) due Sunday.\nProject 2 (Game of Life) released, due Monday November 16.\n\nOne week grace period for projects at 50% credit.\n\nFinal exam:\n\nBooking opens Tuesday December 1.\nSlots available Tuesday December 15 through Saturday December 19 (inclusive).\n\nFeeling overwhelmed? You are not alone!\n\nVisit student health services’ mental health resources."
-  },
-  {
-    "objectID": "slides/08_thu_graphs.html#graphs-a-model-for-representing-relationships-between-entities",
-    "href": "slides/08_thu_graphs.html#graphs-a-model-for-representing-relationships-between-entities",
-    "title": "Programming, problem solving, and algorithms",
-    "section": "Graphs: A Model for Representing Relationships between Entities",
-    "text": "Graphs: A Model for Representing Relationships between Entities\n\nNodes or vertices represent entities.\nEdges denote a relationship.\nNodes are neighbours if they share an edge.\n\n\n\n\n\n\nHow many nodes does this graph have?\nHow many edges does this graph have?\nWhat are the neighbours of B?\nThere are many variations; for example:\n\nEdges can be directional.\nNodes may be disconnected.\nThere may be multiple edges between two nodes."
-  },
-  {
-    "objectID": "slides/08_thu_graphs.html#graphs-representation-for-humans",
-    "href": "slides/08_thu_graphs.html#graphs-representation-for-humans",
-    "title": "Programming, problem solving, and algorithms",
-    "section": "Graphs: Representation for Humans",
-    "text": "Graphs: Representation for Humans\nA graph is a pair of lists \\(G = (V,E)\\).\n\nThe nodes / vertices \\(V = \\{ v_i \\}\\).\nThe edges are pairs of nodes \\(E = \\{ (v_i, v_j) \\}\\).\n\n\n\n\n\nYes, in CS we almost always use the letter \\(V\\) even though we often call them nodes rather than vertices.\nWork through the representation:\n\n\\(V = \\{ E, C, A, D, B, F \\}\\)\n\\(E = \\{ (E,C), (C,A), (C,D), (A,B), (D,B), (B,F) \\}\\)\n\nDoes the order of the nodes / edge-pairs matter? No.\nDoes the order of nodes within an edge pair matter? Not if edges are bi-directional / the graph is undirected."
-  },
-  {
-    "objectID": "slides/08_thu_graphs.html#surprise-we-have-already-been-using-a-graph",
-    "href": "slides/08_thu_graphs.html#surprise-we-have-already-been-using-a-graph",
-    "title": "Programming, problem solving, and algorithms",
-    "section": "Surprise: We Have Already Been Using a Graph",
-    "text": "Surprise: We Have Already Been Using a Graph\nConsider the neighbourhood of a pixel in our Voronoi algorithm.\n\nEach pixel is a node in a graph.\nEdges of central pixel (denoted by “+”) shown in red.\nEdges of all other pixels shown in black.\n\n\n\n\n\n\n                    \n\nOur original visualization\n\n\n\n\n\n                                                                        \n\n4 neighbours\n\n\n\n\n\n                                                                                                                     \n\n8 neighbours"
-  },
-  {
-    "objectID": "slides/08_thu_graphs.html#the-internet-circa-2003",
-    "href": "slides/08_thu_graphs.html#the-internet-circa-2003",
-    "title": "Programming, problem solving, and algorithms",
-    "section": "The Internet, circa 2003",
-    "text": "The Internet, circa 2003\n\n\n\n\nIn this case:\n\n\\(V\\): The routers which communicate between local networks.\n\\(E\\): Identify which routers are connected together.\n\nThe degree of a vertex is the number of edges to which it connects.\n\n\nDegree is the number of neighbours / adjacent vertices (in an undirected graph)."
-  },
-  {
-    "objectID": "slides/08_thu_graphs.html#a-conflict-graph",
-    "href": "slides/08_thu_graphs.html#a-conflict-graph",
-    "title": "Programming, problem solving, and algorithms",
-    "section": "A Conflict Graph",
-    "text": "A Conflict Graph\nThe nodes of this graph are labelled by their shape and colour.\n\n\n\n\n\n\\(V\\): Courses at the university.\n\\(E\\): Connect courses with a common student enrolled in both.\n\nLabels can be attached to nodes or edges to capture features of the underlying problem.\n\nWhat is special about this labelling?\n\n\n\nAll graphs give at least a unique label / name to each node so that we can tell the nodes apart; for example, the indexes of the pixels in our Voronoi art. Additional labels (not necessarily unique) can help to solve the underlying problem; for example, the colour of the pixels.\nHint: Don’t look at the three red boxes in the upper right. They look connected but they are actually overlapping edges.\nBecause no two courses with the same label are connected by an edge, this graph represents a feasible exam scheduling (each label is a different exam time).\nVertex labeling problem: In this case the labels are chosen by the algorithm. Unfortunately, there is no efficient algorithm known for creating an optimal labelling. We could try to loop through all possible labellings, but that would be infeasibly slow."
-  },
-  {
-    "objectID": "slides/08_thu_graphs.html#a-weighted-graph",
-    "href": "slides/08_thu_graphs.html#a-weighted-graph",
-    "title": "Programming, problem solving, and algorithms",
-    "section": "A Weighted Graph",
-    "text": "A Weighted Graph\n\n\n\n\n\n\\(V\\): Major characters in The Office.\n\\(E\\): Conversations. Weight denotes the number of conversations.\n\nA graph is complete if it contains all possible edges.\n\nIs this graph complete?\n\nHow many edges in a complete graph of \\(n\\) vertices?\n\n\nIt is not complete: Look at Jan and Holly.\nEvery node connects to every other node: \\(n(n-1)\\). But that double counts each edge, so divide by 2. - Looks like \\(O(n^2)\\)."
-  },
-  {
-    "objectID": "slides/08_thu_graphs.html#rush-hour-game",
-    "href": "slides/08_thu_graphs.html#rush-hour-game",
-    "title": "Programming, problem solving, and algorithms",
-    "section": "Rush Hour Game",
-    "text": "Rush Hour Game\n\n\n\n\n\n\n\\(V\\): State of the board / position of all cars / configuration.\n\\(E\\): Connect two configurations if there is a legal move between them.\n\nA path is a sequence of vertices with an edge between every adjacent pair of vertices.\n\n\n\nTry to get the red car out through the exit. Vehicles can only move up/down or left/right.\nGreen blobs are a path to a solution."
-  },
-  {
-    "objectID": "slides/08_thu_graphs.html#social-network-cindas-facebook-in-2012",
-    "href": "slides/08_thu_graphs.html#social-network-cindas-facebook-in-2012",
-    "title": "Programming, problem solving, and algorithms",
-    "section": "Social Network (Cinda’s Facebook in 2012)",
-    "text": "Social Network (Cinda’s Facebook in 2012)\n\n\n\n\n\n\\(V\\): Cinda’s friends.\n\\(E\\): Connect friends who are friends of each other.\n\nA graph is connected if there is a path between any pair of vertices.\nA connected component is a subgraph which is connected.\n\n\n\nClusters are hometown, extended family, workplace, …\nAll friends are actually connected through Cinda, but in this graph Cinda’s edges do not appear. There are a few disconnected nodes.\nWhen we refer to a connected component, we typically make them as big as possible.\nDraw an example graph with disconnected components."
-  },
-  {
-    "objectID": "slides/08_thu_graphs.html#state-machine-is-a-number-divisible-by-seven",
-    "href": "slides/08_thu_graphs.html#state-machine-is-a-number-divisible-by-seven",
-    "title": "Programming, problem solving, and algorithms",
-    "section": "State Machine: Is a Number Divisible by Seven?",
-    "text": "State Machine: Is a Number Divisible by Seven?\n\n\n\n\n\nStart at the circle node at the top.\nRead the number from left to right.\nFor each digit \\(d\\) in the given number, follow \\(d\\) blue / solid edges in succession.\nAs you move from one digit to the next, follow 1 red / dashed edge.\nIf you end up back at the circle node, your number is divisible by 7.\n\nConsider the number 3703.\nIn a directed graph, edges connect nodes only in one direction.\n\n\n\nHow do you check for divisible by 2 / 5? Check last digit.\nDivisible by 3? Sum the digits and check if that is divisible by 3. Use recursion.\nDivisible by 4? Check if last two digits are divisible by 4.\nDivisible by 6? Divisible by 3 and 2.\n\nNote that even though all nodes are connected to two blue and two red edges, one is incoming and one is outgoing."
-  },
-  {
-    "objectID": "slides/08_thu_graphs.html#the-stanford-bunny",
-    "href": "slides/08_thu_graphs.html#the-stanford-bunny",
-    "title": "Programming, problem solving, and algorithms",
-    "section": "The Stanford Bunny",
-    "text": "The Stanford Bunny\n\n\n\n\n\n\\(V\\): Points on the surface of the bunny.\n\\(E\\): Connect vertices into triangles.\n\nIn a planar graph, the vertices can be placed on the plane and the graph drawn without any crossing edges.\n\n\nAn early example of a 3D object represented in a computer. Used extensively in academic graphics research.\n\nMore points were kept in regions with high curvature.\nEdges are chosen to try to minimize the distance between the triangles and the actual surface.\nIt is then easy to colour / shade / add hair to little triangles.\nThe whole bunny is not a planar graph, but local patches of it are because it is a triangularization.\nNote that (unlike our previous examples but like our Voronoi images) the vertices have positions in 3D space (a form of label)."
-  },
-  {
-    "objectID": "slides/08_thu_graphs.html#graph-explorations",
-    "href": "slides/08_thu_graphs.html#graph-explorations",
-    "title": "Programming, problem solving, and algorithms",
-    "section": "Graph Explorations",
-    "text": "Graph Explorations\nA graph \\(G\\) is defined by a set of vertices \\(V\\) and a set of edges \\(E\\).\n\nWe will often denote the size of these sets by \\(|V|\\) and \\(|E|\\).\n\nAlgorithm complexity is often described in terms of the number of vertices.\n\nActual execution time usually depends on the number of edges.\nSo how are \\(|V|\\) and \\(|E|\\) related?\n\n\nWhy describe complexity by \\(|V|\\) when it actually depends on \\(|E|\\)?\n\nFor real problems, we often have an estimate or intuition about \\(|V|\\) but not \\(|E|\\).\nFor many problems, we generate \\(E\\) (or even \\(V\\)) on the fly."
-  },
-  {
-    "objectID": "slides/08_thu_graphs.html#demo",
-    "href": "slides/08_thu_graphs.html#demo",
-    "title": "Programming, problem solving, and algorithms",
-    "section": "Demo",
-    "text": "Demo\nOpen today’s activity. You’ll work through some graph size calculations.\n\nLaunch Class Activity: Graph Explorations in PrairieLearn.\n\n\nIf possible, work through at least the “How many edges?” question."
+    "section": "Building a “Social” Network for a Text",
+    "text": "Building a “Social” Network for a Text\nLaunch Class Activity: Extracting Social Networks in PrairieLearn.\nIn the marimo notebook socnet_nb.py you will write code to:\n\nBreak the text into paragraphs.\nExtract a list of named characters in each paragraph.\nConstruct the pairs of named characters in each paragraph.\nCount the number of times each pair occurs over all paragraphs.\nConstruct a graph with one node for each character and an edge connecting characters who co-occur in paragraphs."
   },
   {
     "objectID": "slides/03_thu_dataclasses.html#announcements",
